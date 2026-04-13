@@ -1,0 +1,58 @@
+{
+  "Version": 1,
+  "Hash": "pH4efNbBtS5sMsNPf1Oo+AeLOd4A2MecLljVGpl2Vzs=",
+  "Source": "M05 Express",
+  "BasePath": "_content/M05 Express",
+  "Mode": "Default",
+  "ManifestType": "Build",
+  "ReferencedProjectsConfiguration": [],
+  "DiscoveryPatterns": [
+    {
+      "Name": "M05 Express\\wwwroot",
+      "Source": "M05 Express",
+      "ContentRoot": "D:\\IT RUN C#\\M05 Express\\M05 Express\\wwwroot\\",
+      "BasePath": "_content/M05 Express",
+      "Pattern": "**"
+    }
+  ],
+  "Assets": [
+    {
+      "Identity": "D:\\IT RUN C#\\M05 Express\\M05 Express\\wwwroot\\css\\style.css",
+      "SourceId": "M05 Express",
+      "SourceType": "Discovered",
+      "ContentRoot": "D:\\IT RUN C#\\M05 Express\\M05 Express\\wwwroot\\",
+      "BasePath": "_content/M05 Express",
+      "RelativePath": "css/style.css",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "PreferTarget",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\css\\style.css"
+    },
+    {
+      "Identity": "D:\\IT RUN C#\\M05 Express\\M05 Express\\wwwroot\\js\\script.js",
+      "SourceId": "M05 Express",
+      "SourceType": "Discovered",
+      "ContentRoot": "D:\\IT RUN C#\\M05 Express\\M05 Express\\wwwroot\\",
+      "BasePath": "_content/M05 Express",
+      "RelativePath": "js/script.js",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "PreferTarget",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\js\\script.js"
+    }
+  ]
+}

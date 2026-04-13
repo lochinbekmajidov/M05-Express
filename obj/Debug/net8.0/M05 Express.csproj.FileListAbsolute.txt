@@ -1,0 +1,34 @@
+D:\IT RUN C#\M05 Express\M05 Express\bin\Debug\net8.0\appsettings.Development.json
+D:\IT RUN C#\M05 Express\M05 Express\bin\Debug\net8.0\appsettings.json
+D:\IT RUN C#\M05 Express\M05 Express\bin\Debug\net8.0\M05 Express.staticwebassets.runtime.json
+D:\IT RUN C#\M05 Express\M05 Express\bin\Debug\net8.0\M05 Express.exe
+D:\IT RUN C#\M05 Express\M05 Express\bin\Debug\net8.0\M05 Express.deps.json
+D:\IT RUN C#\M05 Express\M05 Express\bin\Debug\net8.0\M05 Express.runtimeconfig.json
+D:\IT RUN C#\M05 Express\M05 Express\bin\Debug\net8.0\M05 Express.dll
+D:\IT RUN C#\M05 Express\M05 Express\bin\Debug\net8.0\M05 Express.pdb
+D:\IT RUN C#\M05 Express\M05 Express\bin\Debug\net8.0\Microsoft.AspNetCore.OpenApi.dll
+D:\IT RUN C#\M05 Express\M05 Express\bin\Debug\net8.0\Microsoft.OpenApi.dll
+D:\IT RUN C#\M05 Express\M05 Express\bin\Debug\net8.0\Swashbuckle.AspNetCore.Swagger.dll
+D:\IT RUN C#\M05 Express\M05 Express\bin\Debug\net8.0\Swashbuckle.AspNetCore.SwaggerGen.dll
+D:\IT RUN C#\M05 Express\M05 Express\bin\Debug\net8.0\Swashbuckle.AspNetCore.SwaggerUI.dll
+D:\IT RUN C#\M05 Express\M05 Express\obj\Debug\net8.0\M05 Express.csproj.AssemblyReference.cache
+D:\IT RUN C#\M05 Express\M05 Express\obj\Debug\net8.0\M05 Express.GeneratedMSBuildEditorConfig.editorconfig
+D:\IT RUN C#\M05 Express\M05 Express\obj\Debug\net8.0\M05 Express.AssemblyInfoInputs.cache
+D:\IT RUN C#\M05 Express\M05 Express\obj\Debug\net8.0\M05 Express.AssemblyInfo.cs
+D:\IT RUN C#\M05 Express\M05 Express\obj\Debug\net8.0\M05 Express.csproj.CoreCompileInputs.cache
+D:\IT RUN C#\M05 Express\M05 Express\obj\Debug\net8.0\M05 Express.MvcApplicationPartsAssemblyInfo.cs
+D:\IT RUN C#\M05 Express\M05 Express\obj\Debug\net8.0\M05 Express.MvcApplicationPartsAssemblyInfo.cache
+D:\IT RUN C#\M05 Express\M05 Express\obj\Debug\net8.0\staticwebassets.build.json
+D:\IT RUN C#\M05 Express\M05 Express\obj\Debug\net8.0\staticwebassets.development.json
+D:\IT RUN C#\M05 Express\M05 Express\obj\Debug\net8.0\staticwebassets\msbuild.M05 Express.Microsoft.AspNetCore.StaticWebAssets.props
+D:\IT RUN C#\M05 Express\M05 Express\obj\Debug\net8.0\staticwebassets\msbuild.build.M05 Express.props
+D:\IT RUN C#\M05 Express\M05 Express\obj\Debug\net8.0\staticwebassets\msbuild.buildMultiTargeting.M05 Express.props
+D:\IT RUN C#\M05 Express\M05 Express\obj\Debug\net8.0\staticwebassets\msbuild.buildTransitive.M05 Express.props
+D:\IT RUN C#\M05 Express\M05 Express\obj\Debug\net8.0\staticwebassets.pack.json
+D:\IT RUN C#\M05 Express\M05 Express\obj\Debug\net8.0\scopedcss\bundle\M05 Express.styles.css
+D:\IT RUN C#\M05 Express\M05 Express\obj\Debug\net8.0\M05 Express.csproj.CopyComplete
+D:\IT RUN C#\M05 Express\M05 Express\obj\Debug\net8.0\M05 Express.dll
+D:\IT RUN C#\M05 Express\M05 Express\obj\Debug\net8.0\refint\M05 Express.dll
+D:\IT RUN C#\M05 Express\M05 Express\obj\Debug\net8.0\M05 Express.pdb
+D:\IT RUN C#\M05 Express\M05 Express\obj\Debug\net8.0\M05 Express.genruntimeconfig.cache
+D:\IT RUN C#\M05 Express\M05 Express\obj\Debug\net8.0\ref\M05 Express.dll
