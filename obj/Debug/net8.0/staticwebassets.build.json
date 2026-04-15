@@ -1,6 +1,6 @@
 {
   "Version": 1,
-  "Hash": "pH4efNbBtS5sMsNPf1Oo+AeLOd4A2MecLljVGpl2Vzs=",
+  "Hash": "M399dB84lvMMwHMhWfU/5eGztUzHTpAWgWJe7PSF2wo=",
   "Source": "M05 Express",
   "BasePath": "_content/M05 Express",
   "Mode": "Default",
@@ -34,6 +34,25 @@
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
       "OriginalItemSpec": "wwwroot\\css\\style.css"
+    },
+    {
+      "Identity": "D:\\IT RUN C#\\M05 Express\\M05 Express\\wwwroot\\index.html",
+      "SourceId": "M05 Express",
+      "SourceType": "Discovered",
+      "ContentRoot": "D:\\IT RUN C#\\M05 Express\\M05 Express\\wwwroot\\",
+      "BasePath": "_content/M05 Express",
+      "RelativePath": "index.html",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "PreferTarget",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\index.html"
     },
     {
       "Identity": "D:\\IT RUN C#\\M05 Express\\M05 Express\\wwwroot\\js\\script.js",

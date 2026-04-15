@@ -1,16 +1,37 @@
+using Microsoft.EntityFrameworkCore;
+using M05_Express.Data;
 using M05_Express.Services;
+using M05_Express.Hubs; // OrderHub uchun
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Controllerlarni qo'shish
+// 1. Bazani ulash
+var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
+builder.Services.AddDbContext<ApplicationDbContext>(options => options.UseSqlServer(connectionString));
+
+// 2. CORS sozlamasi (Frontenddan keladigan so'rovlar uchun)
+builder.Services.AddCors(options => {
+    options.AddPolicy("AllowAll", policy => 
+        policy.AllowAnyOrigin().AllowAnyMethod().AllowAnyHeader());
+});
+
+// 3. SignalR va Servislar
+builder.Services.AddSignalR();
+builder.Services.AddScoped<OrderService>();
+builder.Services.AddScoped<IPaymentService, AlifService>(); 
 builder.Services.AddControllers();
-// To'lov servislarini ulash
-builder.Services.AddScoped<IPaymentService, AlifService>();
 
 var app = builder.Build();
 
-app.UseDefaultFiles(); // index.html ni avtomatik topadi
-app.UseStaticFiles();  // wwwroot dan fayllarni o'qiydi
+// 4. CORS ni yoqish (app.Run() dan oldin bo'lishi shart!)
+app.UseCors("AllowAll");
 
+// 5. Statik fayllar va Routing
+app.UseDefaultFiles(); 
+app.UseStaticFiles();  
 app.MapControllers();
+
+// 6. SignalR Hub ni ulash
+app.MapHub<OrderHub>("/orderHub");
+
 app.Run();

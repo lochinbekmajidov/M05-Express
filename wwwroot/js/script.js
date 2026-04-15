@@ -1,60 +1,74 @@
 ﻿const products = [
-    { name: "Hot-Dog Klassik", price: 20, icon: "🌭" },
-    { name: "Hot-Dog Pishloqli", price: 25, icon: "🌭" },
-    { name: "Burger Big-Max", price: 35, icon: "🍔" },
-    { name: "Lavash Go'shtli", price: 30, icon: "🌯" },
-    { name: "Club Sandwich", price: 28, icon: "🥪" },
-    { name: "Chizburger", price: 32, icon: "🍔" },
-    { name: "Doner", price: 40, icon: "🥙" },
-    { name: "Pizza Pepperoni", price: 70, icon: "🍕" },
-    { name: "Coca-Cola 0.5", price: 10, icon: "🥤" },
-    { name: "Fanta 0.5", price: 10, icon: "🥤" }
+    { name: "Hot-Dog Klassik", price: 20, icon: "🌭", category: "Fast Food" },
+    { name: "Hot-Dog Pishloqli", price: 25, icon: "🌭", category: "Fast Food" },
+    { name: "Burger Big-Max", price: 35, icon: "🍔", category: "Fast Food" },
+    { name: "Lavash Go'shtli", price: 30, icon: "🌯", category: "Fast Food" },
+    { name: "Club Sandwich", price: 28, icon: "🥪", category: "Fast Food" },
+    { name: "Chizburger", price: 32, icon: "🍔", category: "Fast Food" },
+    { name: "Doner", price: 40, icon: "🥙", category: "Fast Food" },
+    { name: "Pizza Pepperoni", price: 70, icon: "🍕", category: "Fast Food" },
+    { name: "Coca-Cola 0.5", price: 10, icon: "🥤", category: "Ichimliklar" },
+    { name: "Fanta 0.5", price: 10, icon: "🥤", category: "Ichimliklar" }
 ];
 
 let cart = [];
 let total = 0;
 
-// Menyuni yuklash
+function initApp() {
+    const savedCart = localStorage.getItem('cart');
+    if (savedCart) {
+        cart = JSON.parse(savedCart);
+        renderCart();
+    }
+    loadMenu();
+}
+
+function saveCart() { localStorage.setItem('cart', JSON.stringify(cart)); }
+
 function loadMenu() {
     const list = document.getElementById('product-list');
     list.innerHTML = "";
     products.forEach(p => {
         list.innerHTML += `
-            <div class="bg-white p-5 rounded-3xl shadow-sm hover:shadow-md transition-all flex items-center justify-between border border-gray-50 group">
-                <div class="flex items-center space-x-5">
-                    <div class="w-16 h-16 bg-orange-50 rounded-2xl flex items-center justify-center text-4xl shadow-inner group-hover:scale-110 transition-all">${p.icon}</div>
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 flex items-center justify-between">
+                <div class="flex items-center space-x-6">
+                    <div class="w-20 h-20 bg-gray-50 rounded-2xl flex items-center justify-center text-4xl">${p.icon}</div>
                     <div>
-                        <h3 class="font-bold text-lg text-dark group-hover:text-orangePrimary transition-all">${p.name}</h3>
-                        <p class="text-orangePrimary font-extrabold text-2xl mt-1">${p.price} <span class="text-sm font-medium text-gray-400">somoni</span></p>
+                        <h3 class="font-bold text-lg text-dark">${p.name}</h3>
+                        <p class="text-orangePrimary font-black text-xl">${p.price} somoni</p>
                     </div>
                 </div>
-                <button onclick="addToCart('${p.name}', ${p.price})" class="bg-orangePrimary hover:bg-orangeDark text-white w-12 h-12 rounded-2xl font-bold text-3xl flex items-center justify-center transition-all shadow-md shadow-orange-100 active:scale-95">+</button>
+                <button onclick="addToCart('${p.name}', ${p.price})" class="bg-dark hover:bg-orangePrimary text-white w-12 h-12 rounded-xl font-bold">+</button>
             </div>
         `;
     });
 }
 
-function addToCart(name, price) {
-    cart.push({ name, price });
-    total += price;
+function renderCart() {
     const cartItemsDiv = document.getElementById('cart-items');
-    if (cart.length === 1) cartItemsDiv.innerHTML = "";
-    cartItemsDiv.innerHTML += `
-        <p class="flex justify-between items-center bg-gray-800/50 p-3 rounded-xl border border-gray-700 text-white text-sm">
-            <span>${name}</span> <span class="font-bold text-orangePrimary">${price} somoni</span>
-        </p>`;
+    cartItemsDiv.innerHTML = cart.length === 0 ? '<p class="text-center italic py-2">Hozircha bo\'sh...</p>' : "";
+    total = 0;
+    cart.forEach(item => {
+        total += item.price;
+        cartItemsDiv.innerHTML += `
+            <div class="flex justify-between bg-gray-900 p-3 rounded-lg text-gray-200 mb-2">
+                <span>${item.name}</span>
+                <span class="font-bold text-orangePrimary">${item.price} somoni</span>
+            </div>`;
+    });
     document.getElementById('total-price').innerText = total;
 }
+
+function addToCart(name, price) { cart.push({ name, price }); saveCart(); renderCart(); }
 
 function showCheckout() {
     if (cart.length === 0) { alert("Savatcha bo'sh!"); return; }
     document.getElementById('page-menu').classList.add('hidden');
     document.getElementById('page-checkout').classList.remove('hidden');
     document.getElementById('prepayment-info').innerHTML = `
-        <div class="bg-orange-50 p-6 rounded-3xl mb-6 text-center border border-orange-100 shadow-inner">
-            <p class="text-orange-800 font-bold mb-2">Oldindan 30% to'lov:</p>
-            <span class="text-4xl font-black text-orangePrimary">${(total * 0.3).toFixed(2)}</span>
-            <span class="text-xl font-bold text-orangePrimary">somoni</span>
+        <div class="bg-orange-50 p-6 rounded-2xl text-center">
+            <p class="text-orange-800 font-bold">Oldindan 30% to'lov:</p>
+            <span class="text-3xl font-black text-orangePrimary">${(total * 0.3).toFixed(2)} somoni</span>
         </div>`;
 }
 
@@ -69,31 +83,59 @@ function confirmPayment() {
     document.getElementById('payment-confirm').classList.add('hidden');
 }
 
-// Telegramga yuborish funksiyasi
+// 1. Buyurtmani yuborish
 async function finishOrder() {
     const phone = document.getElementById('phone').value;
     const address = document.getElementById('address').value;
     const time = document.getElementById('arrival-time').value;
 
-    if(!phone || !address) { alert("Iltimos, ma'lumotlarni to'ldiring!"); return; }
+    if (!phone || !address) { alert("Iltimos, ma'lumotlarni to'ldiring!"); return; }
 
-    let orderDetails = `📦 *Yangi buyurtma!* (%23MajidovExpress)\n\n📱 Telefon: ${phone}\n🏠 Manzil: ${address}\n⏰ Vaqt: ${time}\n\n🛒 Mahsulotlar:\n`;
-    cart.forEach(item => { orderDetails += `- ${item.name}: ${item.price} somoni\n`; });
-    orderDetails += `\n💰 Jami: ${total} somoni`;
-
-    const BOT_TOKEN = '8327139855:AAEOcwwAnUnGNSyp0OE4CWR5wIW155kPwNU';
-    const CHAT_ID = '5869116499'; // Siz yuborgan ID
-
-    const url = `https://api.telegram.org/bot${BOT_TOKEN}/sendMessage?chat_id=${CHAT_ID}&text=${orderDetails}&parse_mode=Markdown`;
+    // Mahsulotlar ro'yxatini shakllantirish
+    let cartDetails = "";
+    cart.forEach(item => {
+        cartDetails += `- ${item.name}: ${item.price} somoni\n`;
+    });
 
     try {
-        await fetch(url);
+        // A. Backendga saqlash
+        const response = await fetch('http://localhost:5021/api/order/create', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                PhoneNumber: phone,
+                Address: address,
+                TotalAmount: total
+            })
+        });
+
+        if (!response.ok) throw new Error("Server xatosi!");
+
+        // B. Telegramga yuboriladigan matn (Siz so'ragan format)
+        const text = `📦 Yangi buyurtma! (#MajidovExpress)\n\n` +
+            `📱 Tel: ${phone}\n` +
+            `🏠 Manzil: ${address}\n` +
+            `⏰ Vaqt: ${time.replace(/-/g, ' ')}\n\n` +
+            `🛒 Mahsulotlar:\n${cartDetails}\n` +
+            `💰 Jami: ${total} somoni`;
+
+        const BOT_TOKEN = '8327139855:AAEOcwwAnUnGNSyp0OE4CWR5wIW155kPwNU';
+        const CHAT_ID = '5869116499';
+
+        await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage?chat_id=${CHAT_ID}&text=${encodeURIComponent(text)}`);
+
+        // Tozalash
+        localStorage.removeItem('cart');
+        cart = [];
+        renderCart();
         document.getElementById('page-checkout').classList.add('hidden');
         document.getElementById('order-message').classList.remove('hidden');
         document.getElementById('booked-time').innerText = time.replace(/-/g, ' ');
+
     } catch (e) {
-        alert("Xatolik yuz berdi! Internetni tekshiring.");
+        console.error(e);
+        alert("Buyurtma yuborilmadi.");
     }
 }
 
-loadMenu();
+initApp();
