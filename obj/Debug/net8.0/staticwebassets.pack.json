@@ -5,8 +5,176 @@
       "PackagePath": "staticwebassets\\css\\style.css"
     },
     {
-      "Id": "D:\\IT RUN C#\\M05 Express\\M05 Express\\wwwroot\\index.html",
-      "PackagePath": "staticwebassets\\index.html"
+      "Id": "D:\\IT RUN C#\\M05 Express\\M05 Express\\wwwroot\\images\\0.05 kola.webp",
+      "PackagePath": "staticwebassets\\images\\0.05 kola.webp"
+    },
+    {
+      "Id": "D:\\IT RUN C#\\M05 Express\\M05 Express\\wwwroot\\images\\Margarita Pizza.webp",
+      "PackagePath": "staticwebassets\\images\\Margarita Pizza.webp"
+    },
+    {
+      "Id": "D:\\IT RUN C#\\M05 Express\\M05 Express\\wwwroot\\images\\OIP.webp",
+      "PackagePath": "staticwebassets\\images\\OIP.webp"
+    },
+    {
+      "Id": "D:\\IT RUN C#\\M05 Express\\M05 Express\\wwwroot\\images\\achiq burger.webp",
+      "PackagePath": "staticwebassets\\images\\achiq burger.webp"
+    },
+    {
+      "Id": "D:\\IT RUN C#\\M05 Express\\M05 Express\\wwwroot\\images\\achiq ichimlik.webp",
+      "PackagePath": "staticwebassets\\images\\achiq ichimlik.webp"
+    },
+    {
+      "Id": "D:\\IT RUN C#\\M05 Express\\M05 Express\\wwwroot\\images\\achiq lavash.webp",
+      "PackagePath": "staticwebassets\\images\\achiq lavash.webp"
+    },
+    {
+      "Id": "D:\\IT RUN C#\\M05 Express\\M05 Express\\wwwroot\\images\\achiq pizza.webp",
+      "PackagePath": "staticwebassets\\images\\achiq pizza.webp"
+    },
+    {
+      "Id": "D:\\IT RUN C#\\M05 Express\\M05 Express\\wwwroot\\images\\achiq shashlik.webp",
+      "PackagePath": "staticwebassets\\images\\achiq shashlik.webp"
+    },
+    {
+      "Id": "D:\\IT RUN C#\\M05 Express\\M05 Express\\wwwroot\\images\\assorti.webp",
+      "PackagePath": "staticwebassets\\images\\assorti.webp"
+    },
+    {
+      "Id": "D:\\IT RUN C#\\M05 Express\\M05 Express\\wwwroot\\images\\gazli suvlar.webp",
+      "PackagePath": "staticwebassets\\images\\gazli suvlar.webp"
+    },
+    {
+      "Id": "D:\\IT RUN C#\\M05 Express\\M05 Express\\wwwroot\\images\\gigant burger.webp",
+      "PackagePath": "staticwebassets\\images\\gigant burger.webp"
+    },
+    {
+      "Id": "D:\\IT RUN C#\\M05 Express\\M05 Express\\wwwroot\\images\\gigant ichimlik.webp",
+      "PackagePath": "staticwebassets\\images\\gigant ichimlik.webp"
+    },
+    {
+      "Id": "D:\\IT RUN C#\\M05 Express\\M05 Express\\wwwroot\\images\\gigant lavash.webp",
+      "PackagePath": "staticwebassets\\images\\gigant lavash.webp"
+    },
+    {
+      "Id": "D:\\IT RUN C#\\M05 Express\\M05 Express\\wwwroot\\images\\gigant pizza.webp",
+      "PackagePath": "staticwebassets\\images\\gigant pizza.webp"
+    },
+    {
+      "Id": "D:\\IT RUN C#\\M05 Express\\M05 Express\\wwwroot\\images\\gigant shashlik.webp",
+      "PackagePath": "staticwebassets\\images\\gigant shashlik.webp"
+    },
+    {
+      "Id": "D:\\IT RUN C#\\M05 Express\\M05 Express\\wwwroot\\images\\hot dog.webp",
+      "PackagePath": "staticwebassets\\images\\hot dog.webp"
+    },
+    {
+      "Id": "D:\\IT RUN C#\\M05 Express\\M05 Express\\wwwroot\\images\\jigar shashlik.jpg",
+      "PackagePath": "staticwebassets\\images\\jigar shashlik.jpg"
+    },
+    {
+      "Id": "D:\\IT RUN C#\\M05 Express\\M05 Express\\wwwroot\\images\\klassik burger.webp",
+      "PackagePath": "staticwebassets\\images\\klassik burger.webp"
+    },
+    {
+      "Id": "D:\\IT RUN C#\\M05 Express\\M05 Express\\wwwroot\\images\\klassik ichimlik.webp",
+      "PackagePath": "staticwebassets\\images\\klassik ichimlik.webp"
+    },
+    {
+      "Id": "D:\\IT RUN C#\\M05 Express\\M05 Express\\wwwroot\\images\\klassik lavash.webp",
+      "PackagePath": "staticwebassets\\images\\klassik lavash.webp"
+    },
+    {
+      "Id": "D:\\IT RUN C#\\M05 Express\\M05 Express\\wwwroot\\images\\klassik pizza.webp",
+      "PackagePath": "staticwebassets\\images\\klassik pizza.webp"
+    },
+    {
+      "Id": "D:\\IT RUN C#\\M05 Express\\M05 Express\\wwwroot\\images\\klassik shashlik.webp",
+      "PackagePath": "staticwebassets\\images\\klassik shashlik.webp"
+    },
+    {
+      "Id": "D:\\IT RUN C#\\M05 Express\\M05 Express\\wwwroot\\images\\kolalar.webp",
+      "PackagePath": "staticwebassets\\images\\kolalar.webp"
+    },
+    {
+      "Id": "D:\\IT RUN C#\\M05 Express\\M05 Express\\wwwroot\\images\\lavash tavuqli.webp",
+      "PackagePath": "staticwebassets\\images\\lavash tavuqli.webp"
+    },
+    {
+      "Id": "D:\\IT RUN C#\\M05 Express\\M05 Express\\wwwroot\\images\\lavash tayuqli.webp",
+      "PackagePath": "staticwebassets\\images\\lavash tayuqli.webp"
+    },
+    {
+      "Id": "D:\\IT RUN C#\\M05 Express\\M05 Express\\wwwroot\\images\\logo.jpg",
+      "PackagePath": "staticwebassets\\images\\logo.jpg"
+    },
+    {
+      "Id": "D:\\IT RUN C#\\M05 Express\\M05 Express\\wwwroot\\images\\maxsus burger.webp",
+      "PackagePath": "staticwebassets\\images\\maxsus burger.webp"
+    },
+    {
+      "Id": "D:\\IT RUN C#\\M05 Express\\M05 Express\\wwwroot\\images\\maxsus ichimlik.webp",
+      "PackagePath": "staticwebassets\\images\\maxsus ichimlik.webp"
+    },
+    {
+      "Id": "D:\\IT RUN C#\\M05 Express\\M05 Express\\wwwroot\\images\\maxsus pizza.webp",
+      "PackagePath": "staticwebassets\\images\\maxsus pizza.webp"
+    },
+    {
+      "Id": "D:\\IT RUN C#\\M05 Express\\M05 Express\\wwwroot\\images\\maxsus shashlik.webp",
+      "PackagePath": "staticwebassets\\images\\maxsus shashlik.webp"
+    },
+    {
+      "Id": "D:\\IT RUN C#\\M05 Express\\M05 Express\\wwwroot\\images\\mineral suv.webp",
+      "PackagePath": "staticwebassets\\images\\mineral suv.webp"
+    },
+    {
+      "Id": "D:\\IT RUN C#\\M05 Express\\M05 Express\\wwwroot\\images\\mini burger.webp",
+      "PackagePath": "staticwebassets\\images\\mini burger.webp"
+    },
+    {
+      "Id": "D:\\IT RUN C#\\M05 Express\\M05 Express\\wwwroot\\images\\mini ichimlik.webp",
+      "PackagePath": "staticwebassets\\images\\mini ichimlik.webp"
+    },
+    {
+      "Id": "D:\\IT RUN C#\\M05 Express\\M05 Express\\wwwroot\\images\\mini lavash.webp",
+      "PackagePath": "staticwebassets\\images\\mini lavash.webp"
+    },
+    {
+      "Id": "D:\\IT RUN C#\\M05 Express\\M05 Express\\wwwroot\\images\\mini pizza.webp",
+      "PackagePath": "staticwebassets\\images\\mini pizza.webp"
+    },
+    {
+      "Id": "D:\\IT RUN C#\\M05 Express\\M05 Express\\wwwroot\\images\\mini shashlik.webp",
+      "PackagePath": "staticwebassets\\images\\mini shashlik.webp"
+    },
+    {
+      "Id": "D:\\IT RUN C#\\M05 Express\\M05 Express\\wwwroot\\images\\pishloqli burder.webp",
+      "PackagePath": "staticwebassets\\images\\pishloqli burder.webp"
+    },
+    {
+      "Id": "D:\\IT RUN C#\\M05 Express\\M05 Express\\wwwroot\\images\\pishloqli lavash.webp",
+      "PackagePath": "staticwebassets\\images\\pishloqli lavash.webp"
+    },
+    {
+      "Id": "D:\\IT RUN C#\\M05 Express\\M05 Express\\wwwroot\\images\\pishloqli pizza.webp",
+      "PackagePath": "staticwebassets\\images\\pishloqli pizza.webp"
+    },
+    {
+      "Id": "D:\\IT RUN C#\\M05 Express\\M05 Express\\wwwroot\\images\\pishloqli shashlik.webp",
+      "PackagePath": "staticwebassets\\images\\pishloqli shashlik.webp"
+    },
+    {
+      "Id": "D:\\IT RUN C#\\M05 Express\\M05 Express\\wwwroot\\images\\qiyma shashlik.jpg",
+      "PackagePath": "staticwebassets\\images\\qiyma shashlik.jpg"
+    },
+    {
+      "Id": "D:\\IT RUN C#\\M05 Express\\M05 Express\\wwwroot\\images\\shashlik qiyma.webp",
+      "PackagePath": "staticwebassets\\images\\shashlik qiyma.webp"
+    },
+    {
+      "Id": "D:\\IT RUN C#\\M05 Express\\M05 Express\\wwwroot\\images\\shashlik2.jpg",
+      "PackagePath": "staticwebassets\\images\\shashlik2.jpg"
     },
     {
       "Id": "D:\\IT RUN C#\\M05 Express\\M05 Express\\wwwroot\\js\\script.js",

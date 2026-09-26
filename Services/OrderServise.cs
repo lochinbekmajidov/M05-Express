@@ -1,5 +1,6 @@
 ﻿using M05_Express.Data;
 using M05_Express.Models;
+using Microsoft.EntityFrameworkCore;
 
 namespace M05_Express.Services;
 
@@ -12,9 +13,10 @@ public class OrderService
         _db = db;
     }
 
-    // Bitta metod yetarli
     public List<Order> GetAllOrders()
     {
-        return _db.Orders.OrderByDescending(o => o.CreatedAt).ToList();
+        return _db.Orders
+            .OrderByDescending(o => o.CreatedAt)
+            .ToList();
     }
 }

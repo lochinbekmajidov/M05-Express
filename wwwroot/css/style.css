@@ -1,10 +1,10 @@
-﻿/* Premium dizayn uchun asosiy uslub */
+﻿
 body {
     background-color: #F9FAFB;
     color: #1F2937;
 }
 
-/* Mahsulot kartasi uchun "Glassmorphism" effekti */
+
 .card-premium {
     background: rgba(255, 255, 255, 0.8);
     backdrop-filter: blur(10px);
@@ -18,13 +18,13 @@ body {
     box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
 }
 
-/* Tugma uchun premium gradient */
+
 .btn-premium {
     background: linear-gradient(135deg, #F97316 0%, #EA580C 100%);
     box-shadow: 0 4px 15px rgba(249, 115, 22, 0.3);
 }
 
-/* Inputlar uchun zamonaviy uslub */
+
 .input-premium {
     background: #FFFFFF;
     border: 2px solid #E5E7EB;
@@ -35,26 +35,23 @@ body {
     border-color: #F97316;
     box-shadow: 0 0 0 4px rgba(249, 115, 22, 0.1);
 }
-/* css/style.css */
 
-/* Mahsulot belgisi (emoji) uchun premium ramka containeri */
 .product-icon-frame {
-    width: 80px;  /* Ramka kengligi */
-    height: 80px; /* Ramka balandligi */
-    background-color: #ffffff; /* Ramka ichi oq */
-    border: 2px solid #f3f4f6; /* Juda och kulrang chegara */
-    border-radius: 20px; /* Yumaloq burchaklar (rounded-3xl ga yaqin) */
-    display: flex;
+    width: 80px;  
+    height: 80px; 
+    background-color: #ffffff; 
+    border: 2px solid #f3f4f6;
+    border-radius: 20px; 
     align-items: center;
     justify-content: center;
-    font-size: 3rem; /* Emoji hajmi (text-5xl) */
-    box-shadow: inset 0 2px 4px 0 rgba(0, 0, 0, 0.05); /* Ichki yengil soya */
-    transition: transform 0.3s ease, box-shadow 0.3s ease; /* Hover animatsiyasi */
+    font-size: 3rem; 
+    box-shadow: inset 0 2px 4px 0 rgba(0, 0, 0, 0.05); 
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
-/* Mahsulot kartasiga sichqoncha kelganda ramka effekti */
+
 .group:hover .product-icon-frame {
-    transform: scale(1.05); /* Biroq kattalashadi */
-    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05); /* Tashqi soya kuchayadi */
-    border-color: #ffe0cc; /* Chegara rangi och apelsin rangga o'zgaradi */
+    transform: scale(1.05); 
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05); 
+    border-color: #ffe0cc; 
 }

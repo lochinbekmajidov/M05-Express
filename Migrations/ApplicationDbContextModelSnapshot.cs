@@ -22,6 +22,32 @@ namespace M05_Express.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
+            modelBuilder.Entity("M05_Express.Models.Courier", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<bool>("IsOnline")
+                        .HasColumnType("bit");
+
+                    b.Property<double>("Latitude")
+                        .HasColumnType("float");
+
+                    b.Property<double>("Longitude")
+                        .HasColumnType("float");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Couriers");
+                });
+
             modelBuilder.Entity("M05_Express.Models.Order", b =>
                 {
                     b.Property<int>("Id")
@@ -34,16 +60,35 @@ namespace M05_Express.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<int?>("CourierId")
+                        .HasColumnType("int");
+
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("datetime2");
 
-                    b.Property<string>("CustomerName")
+                    b.Property<decimal>("DeliveryPrice")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<bool>("IsDelivery")
+                        .HasColumnType("bit");
+
+                    b.Property<double?>("Latitude")
+                        .HasColumnType("float");
+
+                    b.Property<double?>("Longitude")
+                        .HasColumnType("float");
+
+                    b.Property<string>("PaymentType")
+                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<string>("OrderDetails")
+                    b.Property<string>("Phone")
+                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("PhoneNumber")
+                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("Status")
@@ -54,9 +99,351 @@ namespace M05_Express.Migrations
                         .HasPrecision(18, 2)
                         .HasColumnType("decimal(18,2)");
 
+                    b.Property<decimal>("TotalPrice")
+                        .HasColumnType("decimal(18,2)");
+
                     b.HasKey("Id");
 
                     b.ToTable("Orders");
+                });
+
+            modelBuilder.Entity("M05_Express.Models.Product", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Desc")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Img")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<decimal>("Price")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<string>("Tag")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Products");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Desc = "Mazali va issiq fastfud, yuqori sifatli mahsulotlardan tayyorlangan.",
+                            Img = "/images/food1.jpg",
+                            Name = "Klassik burger",
+                            Price = 15500m,
+                            Tag = "BURGER"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Desc = "Mazali va issiq fastfud, yuqori sifatli mahsulotlardan tayyorlangan.",
+                            Img = "/images/food2.jpg",
+                            Name = "Maxsus lavash",
+                            Price = 16000m,
+                            Tag = "LAVASH"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Desc = "Mazali va issiq fastfud, yuqori sifatli mahsulotlardan tayyorlangan.",
+                            Img = "/images/food3.jpg",
+                            Name = "Pishloqli pizza",
+                            Price = 16500m,
+                            Tag = "PIZZA"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Desc = "Mazali va issiq fastfud, yuqori sifatli mahsulotlardan tayyorlangan.",
+                            Img = "/images/food4.jpg",
+                            Name = "Achchiq shashlik",
+                            Price = 17000m,
+                            Tag = "SHASHLIK"
+                        },
+                        new
+                        {
+                            Id = 5,
+                            Desc = "Mazali va issiq fastfud, yuqori sifatli mahsulotlardan tayyorlangan.",
+                            Img = "/images/food5.jpg",
+                            Name = "Gigant ichimlik",
+                            Price = 17500m,
+                            Tag = "DRINK"
+                        },
+                        new
+                        {
+                            Id = 6,
+                            Desc = "Mazali va issiq fastfud, yuqori sifatli mahsulotlardan tayyorlangan.",
+                            Img = "/images/food6.jpg",
+                            Name = "Mini burger",
+                            Price = 18000m,
+                            Tag = "BURGER"
+                        },
+                        new
+                        {
+                            Id = 7,
+                            Desc = "Mazali va issiq fastfud, yuqori sifatli mahsulotlardan tayyorlangan.",
+                            Img = "/images/food7.jpg",
+                            Name = "Klassik lavash",
+                            Price = 18500m,
+                            Tag = "LAVASH"
+                        },
+                        new
+                        {
+                            Id = 8,
+                            Desc = "Mazali va issiq fastfud, yuqori sifatli mahsulotlardan tayyorlangan.",
+                            Img = "/images/food8.jpg",
+                            Name = "Maxsus pizza",
+                            Price = 19000m,
+                            Tag = "PIZZA"
+                        },
+                        new
+                        {
+                            Id = 9,
+                            Desc = "Mazali va issiq fastfud, yuqori sifatli mahsulotlardan tayyorlangan.",
+                            Img = "/images/food9.jpg",
+                            Name = "Pishloqli shashlik",
+                            Price = 19500m,
+                            Tag = "SHASHLIK"
+                        },
+                        new
+                        {
+                            Id = 10,
+                            Desc = "Mazali va issiq fastfud, yuqori sifatli mahsulotlardan tayyorlangan.",
+                            Img = "/images/food0.jpg",
+                            Name = "Achchiq ichimlik",
+                            Price = 20000m,
+                            Tag = "DRINK"
+                        },
+                        new
+                        {
+                            Id = 11,
+                            Desc = "Mazali va issiq fastfud, yuqori sifatli mahsulotlardan tayyorlangan.",
+                            Img = "/images/food1.jpg",
+                            Name = "Gigant burger",
+                            Price = 20500m,
+                            Tag = "BURGER"
+                        },
+                        new
+                        {
+                            Id = 12,
+                            Desc = "Mazali va issiq fastfud, yuqori sifatli mahsulotlardan tayyorlangan.",
+                            Img = "/images/food2.jpg",
+                            Name = "Mini lavash",
+                            Price = 21000m,
+                            Tag = "LAVASH"
+                        },
+                        new
+                        {
+                            Id = 13,
+                            Desc = "Mazali va issiq fastfud, yuqori sifatli mahsulotlardan tayyorlangan.",
+                            Img = "/images/food3.jpg",
+                            Name = "Klassik pizza",
+                            Price = 21500m,
+                            Tag = "PIZZA"
+                        },
+                        new
+                        {
+                            Id = 14,
+                            Desc = "Mazali va issiq fastfud, yuqori sifatli mahsulotlardan tayyorlangan.",
+                            Img = "/images/food4.jpg",
+                            Name = "Maxsus shashlik",
+                            Price = 22000m,
+                            Tag = "SHASHLIK"
+                        },
+                        new
+                        {
+                            Id = 15,
+                            Desc = "Mazali va issiq fastfud, yuqori sifatli mahsulotlardan tayyorlangan.",
+                            Img = "/images/food5.jpg",
+                            Name = "Pishloqli ichimlik",
+                            Price = 22500m,
+                            Tag = "DRINK"
+                        },
+                        new
+                        {
+                            Id = 16,
+                            Desc = "Mazali va issiq fastfud, yuqori sifatli mahsulotlardan tayyorlangan.",
+                            Img = "/images/food6.jpg",
+                            Name = "Achchiq burger",
+                            Price = 23000m,
+                            Tag = "BURGER"
+                        },
+                        new
+                        {
+                            Id = 17,
+                            Desc = "Mazali va issiq fastfud, yuqori sifatli mahsulotlardan tayyorlangan.",
+                            Img = "/images/food7.jpg",
+                            Name = "Gigant lavash",
+                            Price = 23500m,
+                            Tag = "LAVASH"
+                        },
+                        new
+                        {
+                            Id = 18,
+                            Desc = "Mazali va issiq fastfud, yuqori sifatli mahsulotlardan tayyorlangan.",
+                            Img = "/images/food8.jpg",
+                            Name = "Mini pizza",
+                            Price = 24000m,
+                            Tag = "PIZZA"
+                        },
+                        new
+                        {
+                            Id = 19,
+                            Desc = "Mazali va issiq fastfud, yuqori sifatli mahsulotlardan tayyorlangan.",
+                            Img = "/images/food9.jpg",
+                            Name = "Klassik shashlik",
+                            Price = 24500m,
+                            Tag = "SHASHLIK"
+                        },
+                        new
+                        {
+                            Id = 20,
+                            Desc = "Mazali va issiq fastfud, yuqori sifatli mahsulotlardan tayyorlangan.",
+                            Img = "/images/food0.jpg",
+                            Name = "Maxsus ichimlik",
+                            Price = 25000m,
+                            Tag = "DRINK"
+                        },
+                        new
+                        {
+                            Id = 21,
+                            Desc = "Mazali va issiq fastfud, yuqori sifatli mahsulotlardan tayyorlangan.",
+                            Img = "/images/food1.jpg",
+                            Name = "Pishloqli burger",
+                            Price = 25500m,
+                            Tag = "BURGER"
+                        },
+                        new
+                        {
+                            Id = 22,
+                            Desc = "Mazali va issiq fastfud, yuqori sifatli mahsulotlardan tayyorlangan.",
+                            Img = "/images/food2.jpg",
+                            Name = "Achchiq lavash",
+                            Price = 26000m,
+                            Tag = "LAVASH"
+                        },
+                        new
+                        {
+                            Id = 23,
+                            Desc = "Mazali va issiq fastfud, yuqori sifatli mahsulotlardan tayyorlangan.",
+                            Img = "/images/food3.jpg",
+                            Name = "Gigant pizza",
+                            Price = 26500m,
+                            Tag = "PIZZA"
+                        },
+                        new
+                        {
+                            Id = 24,
+                            Desc = "Mazali va issiq fastfud, yuqori sifatli mahsulotlardan tayyorlangan.",
+                            Img = "/images/food4.jpg",
+                            Name = "Mini shashlik",
+                            Price = 27000m,
+                            Tag = "SHASHLIK"
+                        },
+                        new
+                        {
+                            Id = 25,
+                            Desc = "Mazali va issiq fastfud, yuqori sifatli mahsulotlardan tayyorlangan.",
+                            Img = "/images/food5.jpg",
+                            Name = "Klassik ichimlik",
+                            Price = 27500m,
+                            Tag = "DRINK"
+                        },
+                        new
+                        {
+                            Id = 26,
+                            Desc = "Mazali va issiq fastfud, yuqori sifatli mahsulotlardan tayyorlangan.",
+                            Img = "/images/food6.jpg",
+                            Name = "Maxsus burger",
+                            Price = 28000m,
+                            Tag = "BURGER"
+                        },
+                        new
+                        {
+                            Id = 27,
+                            Desc = "Mazali va issiq fastfud, yuqori sifatli mahsulotlardan tayyorlangan.",
+                            Img = "/images/food7.jpg",
+                            Name = "Pishloqli lavash",
+                            Price = 28500m,
+                            Tag = "LAVASH"
+                        },
+                        new
+                        {
+                            Id = 28,
+                            Desc = "Mazali va issiq fastfud, yuqori sifatli mahsulotlardan tayyorlangan.",
+                            Img = "/images/food8.jpg",
+                            Name = "Achchiq pizza",
+                            Price = 29000m,
+                            Tag = "PIZZA"
+                        },
+                        new
+                        {
+                            Id = 29,
+                            Desc = "Mazali va issiq fastfud, yuqori sifatli mahsulotlardan tayyorlangan.",
+                            Img = "/images/food9.jpg",
+                            Name = "Gigant shashlik",
+                            Price = 29500m,
+                            Tag = "SHASHLIK"
+                        },
+                        new
+                        {
+                            Id = 30,
+                            Desc = "Mazali va issiq fastfud, yuqori sifatli mahsulotlardan tayyorlangan.",
+                            Img = "/images/food0.jpg",
+                            Name = "Mini ichimlik",
+                            Price = 30000m,
+                            Tag = "DRINK"
+                        });
+                });
+
+            modelBuilder.Entity("M05_Express.Models.Sale", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("ProductId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Quantity")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ProductId");
+
+                    b.ToTable("Sales");
+                });
+
+            modelBuilder.Entity("M05_Express.Models.Sale", b =>
+                {
+                    b.HasOne("M05_Express.Models.Product", "Product")
+                        .WithMany()
+                        .HasForeignKey("ProductId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Product");
                 });
 #pragma warning restore 612, 618
         }

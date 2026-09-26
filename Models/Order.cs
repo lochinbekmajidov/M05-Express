@@ -1,29 +1,21 @@
-﻿using System.ComponentModel.DataAnnotations;
-using System.ComponentModel.DataAnnotations.Schema;
+﻿using System;
 
-namespace M05_Express.Models;
-
-public class Order 
+namespace M05_Express.Models
 {
-    public int Id { get; set; }
-    
-    public string? CustomerName { get; set; }
-    
-    public string? PhoneNumber { get; set; }
-    
-    public string? OrderDetails { get; set; }
-    
-    [Required]
-    public string Address { get; set; } = string.Empty;
-    
-    public decimal TotalAmount { get; set; }
-    
-    // Status maydoni - buyurtma holatini kuzatish uchun
-    // Boshlang'ich qiymat "New" (Yangi) deb belgilandi
-    public string Status { get; set; } = "New";
+    public class Order
+    {
+        public int Id { get; set; }
 
-    [NotMapped]
-    public decimal Prepayment => TotalAmount * 0.3m;
+        public string? Phone { get; set; }
 
-    public DateTime CreatedAt { get; set; } = DateTime.Now;
+        public string? Address { get; set; }
+
+        public string? PaymentType { get; set; }
+
+        public decimal TotalPrice { get; set; }
+
+        public decimal DeliveryPrice { get; set; }
+
+        public DateTime CreatedAt { get; set; } = DateTime.Now;
+    }
 }

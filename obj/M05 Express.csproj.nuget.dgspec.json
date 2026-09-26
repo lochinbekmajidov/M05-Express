@@ -10,11 +10,11 @@
         "projectUniqueName": "D:\\IT RUN C#\\M05 Express\\M05 Express\\M05 Express.csproj",
         "projectName": "M05 Express",
         "projectPath": "D:\\IT RUN C#\\M05 Express\\M05 Express\\M05 Express.csproj",
-        "packagesPath": "C:\\Users\\Majidov\\.nuget\\packages\\",
+        "packagesPath": "C:\\Users\\Администратор\\.nuget\\packages\\",
         "outputPath": "D:\\IT RUN C#\\M05 Express\\M05 Express\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
-          "C:\\Users\\Majidov\\AppData\\Roaming\\NuGet\\NuGet.Config"
+          "C:\\Users\\Администратор\\AppData\\Roaming\\NuGet\\NuGet.Config"
         ],
         "originalTargetFrameworks": [
           "net8.0"
@@ -43,14 +43,22 @@
               "version": "[8.0.0, )"
             },
             "Microsoft.EntityFrameworkCore.Design": {
-              "include": "Runtime, Build, Native, ContentFiles, Analyzers, BuildTransitive",
-              "suppressParent": "All",
               "target": "Package",
               "version": "[8.0.0, )"
             },
             "Microsoft.EntityFrameworkCore.SqlServer": {
               "target": "Package",
               "version": "[8.0.0, )"
+            },
+            "Microsoft.EntityFrameworkCore.Tools": {
+              "include": "Runtime, Build, Native, ContentFiles, Analyzers, BuildTransitive",
+              "suppressParent": "All",
+              "target": "Package",
+              "version": "[8.0.0, )"
+            },
+            "Stripe.net": {
+              "target": "Package",
+              "version": "[51.1.0, )"
             }
           },
           "imports": [

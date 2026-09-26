@@ -1,0 +1,1089 @@
+﻿@model IEnumerable<M05_Express.Models.Product>
+@{
+Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Majidov Express | Ultimate Pro Edition</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        @@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap');
+        body { font-family: 'Plus Jakarta Sans', sans-serif; transition: background-color 0.3s, color 0.3s; }
+
+        body.dark-mode { background-color: #0f172a; color: #f8fafc; }
+        body.dark-mode header { background-color: #1e293b; border-color: #334155; }
+        body.dark-mode .product-card { background-color: #1e293b; border-color: #334155; }
+        body.dark-mode .product-card h3 { color: #f1f5f9; }
+        body.dark-mode .bg-white { background-color: #1e293b; color: #f1f5f9; }
+        body.dark-mode .text-slate-900 { color: #f1f5f9; }
+        body.dark-mode .bg-gray-50 { background-color: #334155; }
+        body.dark-mode .bg-gray-100 { background-color: #334155; color: #f1f5f9; }
+
+        .active-category { background-color: #e11d48 !important; color: white !important; border-color: #e11d48 !important; transform: scale(1.05); }
+        .product-card { transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1); border-radius: 2rem; overflow: hidden; border: 1px solid #f3f4f6; cursor: pointer; position: relative; }
+        .product-card:hover { transform: translateY(-8px); border-color: #e11d48; box-shadow: 0 30px 35px -15px rgba(225,29,72,0.2); }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .modal-animate { animation: slideUp 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+        @@keyframes slideUp { from { transform: translateY(30%); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+        .desc-text { display: none; font-size: 0.75rem; color: #94a3b8; margin-top: 0.5rem; line-height: 1.3; }
+        .show-desc .desc-text { display: block; }
+        .attention-pulse { animation: pulseBg 2s infinite; }
+        @@keyframes pulseBg {
+            0% { box-shadow: 0 0 0 0 rgba(225, 29, 72, 0.5); }
+            70% { box-shadow: 0 0 0 12px rgba(225, 29, 72, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(225, 29, 72, 0); }
+        }
+        .img-placeholder { background: linear-gradient(110deg, #e2e8f0 8%, #f1f5f9 18%, #e2e8f0 33%); background-size: 200% 100%; animation: shine 1.5s infinite; }
+        @@keyframes shine { to { background-position-x: -200%; } }
+
+        #toast { visibility: hidden; min-width: 250px; background-color: #1e293b; color: #fff; text-align: center; border-radius: 1rem; padding: 12px; position: fixed; z-index: 250; left: 50%; bottom: 30px; transform: translateX(-50%); font-size: 13px; font-weight: bold; box-shadow: 0 10px 15px -3px rgba(0,0,0,0.3); }
+        #toast.show { visibility: visible; animation: fadein 0.5s, fadeout 0.5s 2.5s; }
+        @@keyframes fadein { from { bottom: 0; opacity: 0; } to { bottom: 30px; opacity: 1; } }
+        @@keyframes fadeout { from { bottom: 30px; opacity: 1; } to { bottom: 0; opacity: 0; } }
+
+        .wheel-spin { transition: transform 4s cubic-bezier(0.1, 0.8, 0.3, 1); }
+        .progress-bar-fill { transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1); }
+        .badge-anim { animation: badgePulse 1.2s infinite ease-in-out; }
+        @@keyframes badgePulse { 0% { transform: scale(1); } 50% { transform: scale(1.08); } 100% { transform: scale(1); } }
+    </style>
+</head>
+<body class="bg-gray-50/70 text-slate-900 antialiased selection:bg-red-500 selection:text-white">
+
+<audio id="snd-cash" src="https://assets.mixkit.co/active_storage/sfx/2568/2568-preview.mp3"></audio>
+<audio id="snd-fanfare" src="https://assets.mixkit.co/active_storage/sfx/2020/2020-preview.mp3"></audio>
+<audio id="snd-rocket" src="https://assets.mixkit.co/active_storage/sfx/2019/2019-preview.mp3"></audio>
+<audio id="snd-alert" src="https://assets.mixkit.co/active_storage/sfx/2869/2869-preview.mp3"></audio>
+
+<div id="toast">Nusxa olindi! ✅</div>
+
+
+<div id="imageModal" class="fixed inset-0 bg-black/80 backdrop-blur-md z-[200] hidden flex items-center justify-center p-4" onclick="closeImageModal()">
+    <div class="max-w-md w-full bg-white rounded-[2.5rem] overflow-hidden p-3 modal-animate" onclick="event.stopPropagation()">
+        <div class="relative">
+            <img id="modalBigImage" src="" class="w-full h-64 object-cover rounded-[2rem]">
+            <button onclick="closeImageModal()" class="absolute top-4 right-4 bg-black/60 text-white w-10 h-10 rounded-full flex items-center justify-center font-bold text-lg hover:bg-black">×</button>
+        </div>
+        <div class="p-4">
+            <h3 id="modalImageTitle" class="text-xl font-black uppercase"></h3>
+            <p id="modalImageDesc" class="text-xs text-gray-400 mt-2 leading-relaxed"></p>
+        </div>
+    </div>
+</div>
+
+
+<div id="wheelModal" class="fixed inset-0 bg-black/80 backdrop-blur-md z-[180] hidden flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 max-w-sm w-full rounded-[2.5rem] p-6 text-center modal-animate relative">
+        <button onclick="closeModal('wheelModal')" class="absolute top-4 right-4 text-gray-400 text-2xl font-bold">×</button>
+        <h3 class="text-lg font-black uppercase text-red-600 mb-1" data-i18n="wheel_title">🎰 OMAD BARABANI</h3>
+        <p class="text-[11px] text-gray-400 mb-4" data-i18n="wheel_sub">Bugungi kuningiz uchun bonusni qo'lga kiriting!</p>
+        <div class="relative w-48 h-48 mx-auto mb-6 bg-gradient-to-tr from-red-600 to-amber-500 rounded-full flex items-center justify-center border-4 border-white shadow-xl overflow-hidden">
+            <div id="wheelCircle" class="w-full h-full rounded-full wheel-spin flex items-center justify-center text-white font-black text-xs uppercase" style="background: repeating-conic-gradient(from 0deg, #e11d48 0deg 90deg, #f59e0b 90deg 180deg, #10b981 180deg 270deg, #3b82f6 270deg 360deg);">
+                <span class="absolute rotate-45 transform origin-center translate-y-[-40px]">10 TJS</span>
+                <span class="absolute rotate-[135deg] transform origin-center translate-y-[-40px]">COCA-COLA</span>
+                <span class="absolute rotate-[225deg] transform origin-center translate-y-[-40px]">5 TJS</span>
+                <span class="absolute rotate-[315deg] transform origin-center translate-y-[-40px]">5% FOIZ</span>
+            </div>
+            <div class="absolute w-6 h-6 bg-white rounded-full shadow-md z-10 flex items-center justify-center font-bold text-slate-900">📍</div>
+        </div>
+        <button id="spinBtn" onclick="spinWheel()" class="w-full bg-red-600 hover:bg-red-700 text-white py-3 rounded-2xl font-black text-xs uppercase tracking-wider transition-all" data-i18n="spin_btn">Aylantirish! (SPIN)</button>
+        <p id="wheelResult" class="text-sm font-black text-emerald-600 mt-3 hidden"></p>
+    </div>
+</div>
+
+<!-- CLIENT ORDER STATUS TRACKING & CONFIRMATION MODAL -->
+<div id="clientStatusModal" class="fixed inset-0 bg-black/85 backdrop-blur-md z-[190] hidden flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 max-w-md w-full rounded-[2.5rem] p-6 modal-animate text-center relative shadow-2xl">
+        <button onclick="closeModal('clientStatusModal')" class="absolute top-4 right-4 text-gray-400 text-2xl font-bold">×</button>
+        <h3 class="text-lg font-black uppercase text-red-600 mb-1">🛵 Buyurtma Holati</h3>
+        <p class="text-xs text-gray-400 mb-4">Kuryer yetib keldimi? Tasdiqlang!</p>
+
+        <div class="bg-gray-50 dark:bg-slate-800 p-4 rounded-2xl mb-4 text-left space-y-2">
+            <p class="text-xs font-bold">Buyurtma ID: <span id="clientModalOrderId" class="text-red-600">---</span></p>
+            <p class="text-xs font-bold">Holat: <span id="clientModalStatusText" class="text-amber-500 font-black">Tayyorlanmoqda...</span></p>
+        </div>
+
+        <button onclick="clientConfirmReceived()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white py-4 rounded-2xl font-black text-xs uppercase tracking-wider shadow-lg transition-all">
+            ✅ Buyurtmani Qabul Qildim (Keldi)
+        </button>
+    </div>
+</div>
+
+<header class="bg-white/90 backdrop-blur-md shadow-sm sticky top-0 z-50 border-b border-gray-100">
+    <div class="max-w-7xl mx-auto px-4 py-3">
+        <div class="flex items-center justify-between mb-3">
+            <div class="flex items-center gap-3">
+                <img src="images/logo.jpg" alt="Logo" onerror="this.src='https://placehold.co/100x100?text=ME'" class="w-14 h-14 rounded-full object-contain border shadow-sm">
+                <div>
+                    <h1 class="text-2xl font-extrabold italic tracking-tighter">MAJIDOV</h1>
+                    <span class="text-red-600 text-[10px] uppercase tracking-widest font-black block -mt-1">Express Delivery</span>
+                </div>
+            </div>
+            <div class="flex items-center gap-2">
+                <select id="langSelect" onchange="changeLanguage(this.value)" class="bg-gray-100 text-slate-800 dark:bg-slate-800 dark:text-white font-bold text-[11px] px-2.5 py-2.5 rounded-2xl outline-none cursor-pointer">
+                    <option value="uz" selected>UZ</option>
+                    <option value="tj">TJ</option>
+                    <option value="ru">RU</option>
+                    <option value="en">EN</option>
+                </select>
+
+                <button onclick="toggleDarkMode()" class="bg-gray-100 hover:bg-gray-200 text-slate-800 p-3 rounded-2xl transition-all mr-1">
+                    <i id="darkIcon" class="fas fa-moon text-lg"></i>
+                </button>
+                <button onclick="document.getElementById('wheelModal').classList.remove('hidden')" class="bg-amber-500 text-slate-950 px-3 py-2.5 rounded-2xl font-black text-[10px] uppercase flex items-center gap-1.5 shadow-md">
+                    🎰 <span data-i18n="bonus_btn">BONUS</span>
+                </button>
+                <button onclick="openAdminAuth()" class="bg-slate-900 text-white px-3 py-2.5 rounded-2xl font-black text-[10px] uppercase flex items-center gap-1.5 shadow-md hover:bg-slate-800 relative">
+                    ⚙️ Admin <span id="adminNewBadge" class="absolute -top-1 -right-1 bg-red-600 w-3 h-3 rounded-full hidden"></span>
+                </button>
+                <!-- My Orders status button for client -->
+                <button onclick="openClientOrderStatusModal()" class="bg-red-50 text-red-600 border border-red-200 px-3 py-2.5 rounded-2xl font-black text-[10px] uppercase flex items-center gap-1">
+                    📦 Buyurtmam
+                </button>
+                <div class="relative cursor-pointer p-3.5 bg-gray-100 hover:bg-gray-200 transition-all rounded-2xl group" onclick="openCartDetails()">
+                    <i class="fas fa-shopping-basket text-xl group-hover:scale-110 transition-transform"></i>
+                    <span id="badge-count" class="absolute -top-1 -right-1 bg-red-600 text-white text-[10px] font-bold h-5 w-5 rounded-full flex items-center justify-center hidden border-2 border-white">0</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="mb-3 bg-gray-100 dark:bg-slate-800 rounded-2xl p-2.5 relative overflow-hidden border border-gray-200/50">
+            <div class="flex justify-between text-[10px] font-black uppercase mb-1">
+                <span id="progress-msg" class="text-slate-500" data-i18n="free_ship_text">Bepul yetkazib berishgacha: 300 TJS</span>
+                <span id="progress-val" class="text-red-600">0%</span>
+            </div>
+            <div class="w-full bg-gray-200 dark:bg-slate-700 h-2 rounded-full overflow-hidden">
+                <div id="progress-bar-fill" class="progress-bar-fill h-full bg-gradient-to-r from-red-500 to-amber-500" style="width: 0%"></div>
+            </div>
+        </div>
+
+        <div class="mb-3">
+            <div class="relative">
+                <input type="text" id="searchInput" oninput="searchFood()" placeholder="Mazali taomlarni qidirish..." data-i18n-placeholder="search_placeholder" class="w-full bg-gray-100 border border-transparent rounded-2xl py-3 pl-11 pr-4 font-bold text-sm outline-none focus:border-red-600 focus:bg-white transition-all">
+                <i class="fas fa-search absolute left-4 top-4 text-gray-400"></i>
+            </div>
+        </div>
+
+        <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
+            <button onclick="filter('ALL')" class="category-btn active-category px-5 py-2.5 rounded-xl border border-gray-200 font-bold text-[11px] uppercase whitespace-nowrap transition-all" data-i18n="cat_all">Barcha menyu</button>
+            <button onclick="filter('LAVASH')" class="category-btn px-5 py-2.5 rounded-xl border border-gray-200 bg-white font-bold text-[11px] uppercase whitespace-nowrap transition-all" data-i18n="cat_lavash">Lavash</button>
+            <button onclick="filter('BURGER')" class="category-btn px-5 py-2.5 rounded-xl border border-gray-200 bg-white font-bold text-[11px] uppercase whitespace-nowrap transition-all" data-i18n="cat_burger">Burger</button>
+            <button onclick="filter('PIZZA')" class="category-btn px-5 py-2.5 rounded-xl border border-gray-200 bg-white font-bold text-[11px] uppercase whitespace-nowrap transition-all" data-i18n="cat_pizza">Pitsa</button>
+            <button onclick="filter('SHASHLIK')" class="category-btn px-5 py-2.5 rounded-xl border border-gray-200 bg-white font-bold text-[11px] uppercase whitespace-nowrap transition-all" data-i18n="cat_shashlik">Shashlik</button>
+            <button onclick="filter('DRINK')" class="category-btn px-5 py-2.5 rounded-xl border border-gray-200 bg-white font-bold text-[11px] uppercase whitespace-nowrap transition-all" data-i18n="cat_drink">Ichimliklar</button>
+        </div>
+    </div>
+</header>
+
+<main class="max-w-7xl mx-auto px-4 py-6">
+    
+    <div class="mb-8 bg-gradient-to-r from-red-600 via-rose-600 to-amber-500 rounded-[2.5rem] p-6 md:p-8 text-white shadow-2xl flex flex-col md:flex-row items-center justify-between gap-6 relative overflow-hidden border border-white/20">
+        <div class="absolute -right-12 -bottom-12 w-64 h-64 bg-white/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute -left-12 -top-12 w-48 h-48 bg-black/10 rounded-full blur-2xl pointer-events-none"></div>
+
+        <div class="z-10 text-center md:text-left">
+            <span class="bg-white/25 backdrop-blur-md text-white text-[10px] font-black uppercase px-3.5 py-1.5 rounded-full tracking-widest inline-block mb-3 shadow-sm border border-white/20">Majidov Express VIP</span>
+            <h2 class="text-4xl md:text-5xl font-black italic tracking-tighter uppercase drop-shadow-md text-amber-300">WELCOME</h2>
+            <p class="text-xs md:text-sm text-white/95 font-medium mt-2 max-w-lg leading-relaxed" data-i18n="welcome_desc">
+                Eng mazali fast-fud va an'anaviy taomlarimizni eng qisqa muddatda, issiqqina holatda uyingizga yetkazib beramiz!
+            </p>
+        </div>
+
+        <div class="z-10 w-full md:w-80 h-44 md:h-48 rounded-[2rem] overflow-hidden shadow-2xl border-4 border-white/30 bg-white/10 flex items-center justify-center relative group">
+            <img src="images/welcome.jpg" onerror="this.src='https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=600&q=80'" alt="Welcome Banner" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent flex items-end p-3">
+                <span class="text-white text-[10px] font-black tracking-wider uppercase bg-red-600/80 backdrop-blur-sm px-2.5 py-1 rounded-lg">🔥 Tezkor yetkazish</span>
+            </div>
+        </div>
+    </div>
+
+    <div id="status-bar" class="max-w-md mx-auto mb-6 rounded-3xl p-4 shadow-md bg-gray-400 text-white flex items-center justify-between transition-all duration-300 border-b-4 border-black/20">
+        <div>
+            <h3 id="status-title" class="font-extrabold text-xs tracking-wider uppercase">Ish vaqti</h3>
+            <p id="status-sub" class="text-[11px] opacity-90 font-medium">8:00 and 22:00</p>
+        </div>
+        <div class="flex h-4 w-4 relative">
+            <span id="status-ping" class="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75"></span>
+            <span id="status-dot" class="relative inline-flex rounded-full h-4 w-4 bg-white"></span>
+        </div>
+    </div>
+
+    <div id="productGrid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4"></div>
+</main>
+
+<!-- CART BAR -->
+<div id="cartBar" class="fixed bottom-6 left-0 right-0 z-50 px-4 translate-y-[200%] transition-all duration-500">
+    <div class="max-w-[450px] mx-auto bg-slate-900/95 backdrop-blur-xl border border-white/10 rounded-[2.5rem] p-3 shadow-2xl flex items-center justify-between">
+        <div onclick="openCartDetails()" class="pl-5 cursor-pointer">
+            <span id="totalCount" class="text-[9px] font-bold text-gray-400 uppercase tracking-widest">0 TAOM</span>
+            <div class="flex items-baseline gap-1">
+                <span id="totalSum" class="text-2xl font-black text-white tracking-tight">0</span>
+                <span class="text-[10px] text-red-500 font-extrabold uppercase">TJS</span>
+            </div>
+        </div>
+        <button id="checkoutMainBtn" onclick="openCheckout()" class="bg-red-600 hover:bg-red-700 text-white px-8 py-4 rounded-3xl font-black text-xs uppercase shadow-lg active:scale-95 transition-all tracking-wider" data-i18n="checkout_btn">
+            Davom etish ➔
+        </button>
+    </div>
+</div>
+
+<!-- CART DETAILS MODAL -->
+<div id="cartDetailsModal" class="fixed inset-0 bg-black/75 backdrop-blur-sm z-[100] hidden flex items-end justify-center">
+    <div class="bg-white w-full max-w-md rounded-t-[2.5rem] p-6 max-h-[85vh] overflow-y-auto modal-animate">
+        <div class="flex justify-between items-center mb-5">
+            <h2 class="text-xl font-black uppercase italic tracking-tight" data-i18n="cart_title">Savat</h2>
+            <button onclick="closeModal('cartDetailsModal')" class="text-gray-400 text-3xl transition-colors">×</button>
+        </div>
+        <div id="cartItemsList" class="space-y-4 mb-6"></div>
+
+        <div class="bg-amber-50 dark:bg-slate-800 p-3.5 rounded-2xl border border-amber-200 mb-4 flex justify-between items-center">
+            <div>
+                <p class="text-[10px] font-black uppercase text-amber-600" data-i18n="cashback_title">Sizning Cashback Ballaringiz</p>
+                <p class="text-sm font-black text-slate-900 dark:text-white"><span id="userCashbackBal">0</span> ball (1 ball = 1 TJS)</p>
+            </div>
+            <button onclick="applyCashbackPoints()" class="bg-amber-500 text-slate-950 px-3 py-2 rounded-xl font-black text-[10px] uppercase shadow-sm" data-i18n="use_btn">Ishlatish</button>
+        </div>
+
+        <div class="bg-gray-50 p-3.5 rounded-2xl border mb-5">
+            <label class="block text-[9px] font-black text-gray-400 uppercase mb-1" data-i18n="promo_label">Promo-kod</label>
+            <div class="flex gap-2">
+                <input type="text" id="promoInput" placeholder="Masalan: MAJIDOV2026" class="flex-1 bg-white border rounded-xl px-3 py-2 text-xs font-bold uppercase outline-none focus:border-red-600">
+                <button onclick="applyPromoCode()" class="bg-slate-900 text-white px-4 py-2 rounded-xl text-xs font-black uppercase tracking-wider" data-i18n="apply_btn">Qabul</button>
+            </div>
+            <p id="promoMessage" class="text-[10px] font-bold mt-1.5 hidden"></p>
+        </div>
+        <div class="border-t pt-4">
+            <div class="flex justify-between items-center mb-5">
+                <span class="text-gray-400 font-bold uppercase text-[11px]" data-i18n="total_sum">Jami summa:</span>
+                <div>
+                    <span id="modalDiscountText" class="text-xs text-emerald-600 font-bold block text-right hidden"></span>
+                    <span id="modalTotalSum" class="text-2xl font-black text-red-600">0 TJS</span>
+                </div>
+            </div>
+            <button onclick="closeModal('cartDetailsModal'); openCheckout();" class="w-full bg-red-600 hover:bg-red-700 text-white py-4 rounded-2xl font-black text-sm uppercase shadow-md transition-all" data-i18n="proceed_checkout">
+                Rasmiylashtirishga o'tish
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- CHECKOUT MODAL -->
+<div id="checkoutModal" class="fixed inset-0 bg-black/85 backdrop-blur-md z-[110] hidden flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-md rounded-[2.5rem] p-5 modal-animate max-h-[94vh] overflow-y-auto shadow-2xl">
+        <div class="flex justify-between items-center mb-4 pb-2 border-b">
+            <h2 class="text-lg font-black uppercase italic tracking-tight" data-i18n="checkout_title">Buyurtma berish</h2>
+            <button onclick="closeModal('checkoutModal')" class="text-gray-400 hover:text-red-600 text-3xl transition-colors">×</button>
+        </div>
+        <div class="space-y-4">
+            <div>
+                <label class="block text-[10px] font-black text-gray-400 uppercase mb-1 ml-1" data-i18n="lbl_phone">Telefon raqam</label>
+                <input type="text" id="custPhone" placeholder="Masalan: 92 777 77 77" class="w-full bg-gray-50 border rounded-xl px-4 py-3 font-bold text-sm">
+            </div>
+            <div>
+                <div class="flex justify-between items-center mb-1">
+                    <label class="block text-[10px] font-black text-gray-400 uppercase ml-1" data-i18n="lbl_address">Yetkazib berish manzili</label>
+                    <button type="button" onclick="getUserLocation()" id="locationBtn" class="text-red-600 font-black text-[10px] uppercase flex items-center gap-1">
+                        <i class="fas fa-map-marker-alt animate-pulse"></i> <span id="locationBtnText">GPS Manzilim</span>
+                    </button>
+                </div>
+                <input type="text" id="custAddress" placeholder="Ko'cha, uy raqami yoki mo'ljal" class="w-full bg-gray-50 border rounded-xl px-4 py-3 font-bold text-sm">
+            </div>
+            <div>
+                <label class="block text-[10px] font-black text-gray-400 uppercase mb-1 ml-1" data-i18n="lbl_time">Yetkazish vaqti</label>
+                <select id="deliveryTimeSelect" class="w-full bg-gray-50 border rounded-xl px-4 py-3 font-bold text-sm cursor-pointer">
+                    <option value="Hozir" selected>Hozir (Tezkor yetkazish)</option>
+                    <option value="12:00 - 13:00">Tushlik uchun (12:00 - 13:00)</option>
+                    <option value="18:00 - 19:00">Kechki ovqat (18:00 - 19:00)</option>
+                </select>
+            </div>
+            <div>
+                <label class="block text-[10px] font-black text-gray-400 uppercase mb-1 ml-1" data-i18n="lbl_distance">Masofa (Yetkazish narxi)</label>
+                <select id="distanceSelect" onchange="calculateTotalWithDelivery()" class="w-full bg-gray-50 border rounded-xl px-4 py-3 font-bold text-sm cursor-pointer">
+                    <option value="1">1 km (5 TJS)</option>
+                    <option value="2">2 km (10 TJS)</option>
+                    <option value="3">3 km (15 TJS)</option>
+                    <option value="4">4 km (20 TJS)</option>
+                    <option value="5" selected>5 km (25 TJS)</option>
+                </select>
+            </div>
+            <div>
+                <label class="block text-[10px] font-black text-gray-400 uppercase mb-1 ml-1" data-i18n="lbl_tip">Kuryer uchun choypuli</label>
+                <div class="grid grid-cols-4 gap-2">
+                    <button type="button" onclick="setTip(0)" id="tip-0" class="tip-btn bg-red-600 text-white font-bold text-xs py-2 rounded-xl" data-i18n="tip_none">Yo'q</button>
+                    <button type="button" onclick="setTip(3)" id="tip-3" class="tip-btn bg-gray-100 text-slate-800 font-bold text-xs py-2 rounded-xl">3 TJS</button>
+                    <button type="button" onclick="setTip(5)" id="tip-5" class="tip-btn bg-gray-100 text-slate-800 font-bold text-xs py-2 rounded-xl">5 TJS</button>
+                    <button type="button" onclick="setTip(10)" id="tip-10" class="tip-btn bg-gray-100 text-slate-800 font-bold text-xs py-2 rounded-xl">10 TJS</button>
+                </div>
+            </div>
+            <div>
+                <label class="block text-[10px] font-black text-gray-400 uppercase mb-1 ml-1" data-i18n="lbl_payment">To'lov turi</label>
+                <select id="paymentType" onchange="calculateTotalWithDelivery()" class="w-full bg-gray-50 border rounded-xl px-4 py-3 font-bold text-sm cursor-pointer">
+                  <option value="Karta" selected>Onlayn to'lov (Karta 30%)</option>
+                    <option value="Naqd">Naqd pulda (Kuryerga)</option>
+                </select>
+            </div>
+            <div class="bg-gradient-to-br from-slate-900 to-red-950 p-4 rounded-3xl text-white text-center shadow-lg border border-red-900/30 attention-pulse">
+                <div class="text-[9px] font-black uppercase tracking-widest bg-red-600 inline-block px-3 py-1 rounded-full mb-2 shadow-sm" data-i18n="prepay_badge">⚠️ OLDindan TO'LOV 30%</div>
+                <div class="text-3xl font-black tracking-tight text-white"><span id="finalCheckoutSum">0</span> TJS</div>
+            </div>
+            <div id="cardInfoBlock" class="bg-slate-900 p-4 rounded-3xl text-white shadow-xl">
+                <p class="text-[9px] tracking-wider font-black text-amber-400 mb-3 uppercase" data-i18n="transfer_card"><i class="fas fa-credit-card"></i> Kartaga o'tkazing:</p>
+                <div class="space-y-3 font-mono text-xs mb-4">
+                    <div class="bg-white/5 p-3 rounded-xl border border-white/5 flex justify-between items-center">
+                        <span>💳 4444 8888 1271 4586</span>
+                        <button type="button" onclick="copyToClipboard('4444888812714586')" class="text-amber-400 font-sans font-bold bg-white/10 px-2 py-1 rounded" data-i18n="copy_btn">Nusxa</button>
+                    </div>
+                </div>
+                <button onclick="sendViaTelegramShare()" class="w-full bg-amber-500 text-slate-950 py-3.5 rounded-xl font-black text-xs uppercase flex items-center justify-center gap-1.5" data-i18n="telegram_check_btn">
+                    Chekni Telegramga yuborish (Operator)
+                </button>
+            </div>
+            <div id="cashActionBlock" class="hidden">
+                <button onclick="sendToTelegramBot()" class="w-full bg-emerald-600 text-white py-4 rounded-xl font-black text-sm uppercase flex items-center justify-center gap-1.5" data-i18n="confirm_cash_btn">
+                    Buyurtmani Tasdiqlash (Naqd)
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div id="adminPanelModal" class="fixed inset-0 bg-black/85 backdrop-blur-md z-[220] hidden flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 w-full max-w-4xl rounded-[2.5rem] p-6 modal-animate max-h-[92vh] overflow-y-auto shadow-2xl relative">
+        <button onclick="closeModal('adminPanelModal')" class="absolute top-5 right-5 text-gray-400 text-3xl font-bold hover:text-red-600">×</button>
+        <h2 class="text-xl font-black uppercase italic tracking-tight mb-4 text-red-600 flex items-center gap-2">
+            ⚙️ Admin Panel <span class="text-xs bg-red-100 text-red-600 px-2.5 py-1 rounded-full font-bold">Ultimate Pro</span>
+        </h2>
+
+        <div class="flex border-b mb-4 text-xs font-bold gap-2 overflow-x-auto no-scrollbar">
+            <button onclick="switchAdminTab('dash')" id="tab-dash" class="py-2 px-3 border-b-2 border-red-600 text-red-600 font-black whitespace-nowrap">1. Statistika</button>
+            <button onclick="switchAdminTab('orders')" id="tab-orders" class="py-2 px-3 text-gray-400 hover:text-slate-800 whitespace-nowrap">2. Buyurtmalar</button>
+            <button onclick="switchAdminTab('items')" id="tab-items" class="py-2 px-3 text-gray-400 hover:text-slate-800 whitespace-nowrap">3. Menyu (Tahrirlash)</button>
+            <button onclick="switchAdminTab('add')" id="tab-add" class="py-2 px-3 text-gray-400 hover:text-slate-800 whitespace-nowrap">+ Yangi taom</button>
+            <button onclick="switchAdminTab('status')" id="tab-status" class="py-2 px-3 text-gray-400 hover:text-slate-800 whitespace-nowrap">Sozlamalar</button>
+        </div>
+
+        <div id="adminTabContent-dash" class="space-y-4">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+                <div class="bg-gray-50 dark:bg-slate-800 p-4 rounded-2xl border">
+                    <p class="text-[10px] font-bold text-gray-400 uppercase">Jami buyurtmalar</p>
+                    <h3 id="statTotalOrders" class="text-2xl font-black text-slate-900 dark:text-white mt-1">0</h3>
+                </div>
+                <div class="bg-gray-50 dark:bg-slate-800 p-4 rounded-2xl border">
+                    <p class="text-[10px] font-bold text-gray-400 uppercase">Bugungi tushum</p>
+                    <h3 id="statTotalRevenue" class="text-2xl font-black text-red-600 mt-1">0 TJS</h3>
+                </div>
+                <div class="bg-gray-50 dark:bg-slate-800 p-4 rounded-2xl border">
+                    <p class="text-[10px] font-bold text-gray-400 uppercase">Faol buyurtma</p>
+                    <h3 id="statActiveOrders" class="text-2xl font-black text-amber-500 mt-1">0</h3>
+                </div>
+                <div class="bg-gray-50 dark:bg-slate-800 p-4 rounded-2xl border">
+                    <p class="text-[10px] font-bold text-gray-400 uppercase">Top Taom</p>
+                    <h3 id="statTopItem" class="text-sm font-extrabold text-slate-900 dark:text-white mt-2 truncate">Yo'q</h3>
+                </div>
+            </div>
+            <div class="bg-gray-50 dark:bg-slate-800 p-4 rounded-3xl border">
+                <h4 class="text-xs font-black uppercase mb-3 text-gray-500">Oxirgi kunlar tushum diagrammasi</h4>
+                <div class="w-full h-48">
+                    <canvas id="salesChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div id="adminTabContent-orders" class="space-y-3 hidden">
+            <div class="flex justify-between items-center gap-2 mb-2">
+                <input type="text" id="adminOrderSearch" oninput="renderAdminOrdersList()" placeholder="Tel yoki manzil bo'yicha qidirish..." class="flex-1 bg-gray-50 dark:bg-slate-800 border rounded-xl px-3 py-2 text-xs font-bold outline-none">
+                <button onclick="clearOrdersHistory()" class="bg-red-100 text-red-600 px-3 py-2 rounded-xl text-[10px] font-black uppercase">Tozalash</button>
+            </div>
+            <div id="adminOrdersList" class="space-y-3 max-h-[380px] overflow-y-auto pr-1"></div>
+        </div>
+
+        
+        <div id="adminTabContent-items" class="space-y-3 hidden">
+            <div class="flex justify-between items-center gap-2 mb-2">
+                <input type="text" id="adminMenuSearch" oninput="renderAdminProductList()" placeholder="Taom nomini qidirish..." class="flex-1 bg-gray-50 dark:bg-slate-800 border rounded-xl px-3 py-2 text-xs font-bold outline-none">
+                <button onclick="switchAdminTab('add')" class="bg-red-600 text-white px-3 py-2 rounded-xl text-[10px] font-black uppercase">+ Yangi taom</button>
+            </div>
+            <div id="adminProductList" class="space-y-2 max-h-[380px] overflow-y-auto pr-1"></div>
+        </div>
+
+        
+        <div id="adminTabContent-add" class="space-y-3 hidden">
+            <input type="hidden" id="editProductId" value="">
+            <h3 id="formTitleText" class="text-xs font-black text-red-600 uppercase">Yangi taom qo'shish</h3>
+            <div>
+                <label class="block text-[10px] font-black text-gray-400 uppercase mb-1">Taom nomi</label>
+                <input type="text" id="adminItemName" placeholder="Masalan: Lavash Tovuqli" class="w-full bg-gray-50 dark:bg-slate-800 border rounded-xl px-3 py-2 text-xs font-bold">
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+                <div>
+                    <label class="block text-[10px] font-black text-gray-400 uppercase mb-1">Narxi (TJS)</label>
+                    <input type="number" id="adminItemPrice" placeholder="25" class="w-full bg-gray-50 dark:bg-slate-800 border rounded-xl px-3 py-2 text-xs font-bold">
+                </div>
+                <div>
+                    <label class="block text-[10px] font-black text-gray-400 uppercase mb-1">Kategoriya</label>
+                    <select id="adminItemTag" class="w-full bg-gray-50 dark:bg-slate-800 border rounded-xl px-3 py-2 text-xs font-bold">
+                        <option value="LAVASH">LAVASH</option>
+                        <option value="BURGER">BURGER</option>
+                        <option value="PIZZA">PIZZA</option>
+                        <option value="SHASHLIK">SHASHLIK</option>
+                        <option value="DRINK">ICHIMLIK</option>
+                    </select>
+                </div>
+            </div>
+            <div>
+                <label class="block text-[10px] font-black text-gray-400 uppercase mb-1">Rasm nomi</label>
+                <input type="text" id="adminItemImg" placeholder="lavash.jpg" class="w-full bg-gray-50 dark:bg-slate-800 border rounded-xl px-3 py-2 text-xs font-bold">
+            </div>
+            <div>
+                <label class="block text-[10px] font-black text-gray-400 uppercase mb-1">Tavsifi</label>
+                <textarea id="adminItemDesc" placeholder="Tarkibi..." class="w-full bg-gray-50 dark:bg-slate-800 border rounded-xl px-3 py-2 text-xs font-bold h-20"></textarea>
+            </div>
+            <div class="flex gap-2">
+                <button onclick="adminSaveProduct()" id="adminSaveBtn" class="flex-1 bg-red-600 text-white py-3 rounded-xl text-xs font-black uppercase shadow-md hover:bg-red-700">Saqlash +</button>
+                <button onclick="resetAdminForm()" class="bg-gray-200 text-slate-800 px-4 py-3 rounded-xl text-xs font-black uppercase">Tozalash</button>
+            </div>
+        </div>
+
+        <div id="adminTabContent-status" class="space-y-4 hidden">
+            <div class="bg-gray-50 dark:bg-slate-800 p-4 rounded-2xl border">
+                <p class="text-xs font-bold mb-2">Restoran holati:</p>
+                <div class="flex items-center gap-3">
+                    <button onclick="adminToggleSystemStatus(true)" class="flex-1 bg-emerald-600 text-white py-2.5 rounded-xl text-xs font-black uppercase">Ochiq</button>
+                    <button onclick="adminToggleSystemStatus(false)" class="flex-1 bg-rose-600 text-white py-2.5 rounded-xl text-xs font-black uppercase">Yopiq</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    let menuData = @Html.Raw(Json.Serialize(Model)) || [];
+    let cart = {};
+    let systemIsOpen = true;
+    let userMapLink = "";
+    let driverTip = 0;
+    let discountInfo = { type: 'none', value: 0, code: '' };
+    let FREE_SHIPPING_LIMIT = 100;
+    let adminManualOverride = false;
+    let ordersHistory = JSON.parse(localStorage.getItem('majidovOrders2026') || '[]');
+    let userCashbackPoints = parseInt(localStorage.getItem('majidovCashback2026') || '50');
+    let salesChartInstance = null;
+    let activeClientOrderId = localStorage.getItem('majidovActiveOrderId2026') || null;
+
+    const i18n = {
+        uz: {
+            bonus_btn: "BONUS", cat_all: "Barcha menyu", cat_lavash: "Lavash", cat_burger: "Burger", cat_pizza: "Pitsa", cat_shashlik: "Shashlik", cat_drink: "Ichimliklar",
+            cart_title: "Savat", checkout_title: "Buyurtma berish", checkout_btn: "Davom etish ➔", wheel_title: "🎰 OMAD BARABANI", wheel_sub: "Bugungi kuningiz uchun bonusni qo'lga kiriting!", spin_btn: "Aylantirish! (SPIN)",
+            welcome_desc: "Eng mazali fast-fud va an'anaviy taomlarimizni eng qisqa muddatda, issiqqina holatda uyingizga yetkazib beramiz!",
+            free_ship_text: "Bepul yetkazib berishgacha: 100 TJS", search_placeholder: "Mazali taomlarni qidirish...",
+            cashback_title: "Sizning Cashback Ballaringiz", use_btn: "Ishlatish", promo_label: "Promo-kod", apply_btn: "Qabul", total_sum: "Jami summa:", proceed_checkout: "Rasmiylashtirishga o'tish",
+            lbl_phone: "Telefon raqam", lbl_address: "Yetkazib berish manzili", lbl_time: "Yetkazish vaqti", lbl_distance: "Masofa (Yetkazish narxi)", lbl_tip: "Kuryer uchun choypuli", tip_none: "Yo'q",
+            lbl_payment: "To'lov turi", prepay_badge: "⚠️ OLDindan TO'LOV 30%", transfer_card: "Kartaga o'tkazing:", copy_btn: "Nusxa", telegram_check_btn: "Chekni Telegramga yuborish (Operator)", confirm_cash_btn: "Buyurtmani Tasdiqlash (Naqd)"
+        },
+        tj: {
+            bonus_btn: "БОНУС", cat_all: "Ҳамаи меню", cat_lavash: "Лаваш", cat_burger: "Бургер", cat_pizza: "Пицца", cat_shashlik: "Шашлык", cat_drink: "Нӯшокиҳо",
+            cart_title: "Сават", checkout_title: "Фармоиш додан", checkout_btn: "Давом додан ➔", wheel_title: "🎰 OMAD BARABANI", wheel_sub: "Барои имрӯза бонуси худро ба даст оред!", spin_btn: "Чарх задан! (SPIN)",
+            welcome_desc: "Хӯрокҳои бомаззатарини фаст-фуд ва миллиро дар муддати кӯтоҳтарин гарму тафсон ба хонаатон мерасонем!",
+            free_ship_text: "То расонидани ройгон: 300 сомонӣ", search_placeholder: "Ҷустуҷӯи хӯрокҳо...",
+            cashback_title: "Балҳои Кэшбэки Шумо", use_btn: "Истифода", promo_label: "Промо-код", apply_btn: "Қабул", total_sum: "Ҷамъи маблағ:", proceed_checkout: "Ба расмият даровардан",
+            lbl_phone: "Рақами телефон", lbl_address: "Суроғаи расонидан", lbl_time: "Вақти расонидан", lbl_distance: "Масофа (Арзиши расонидан)", lbl_tip: "Инъом ба курьер", tip_none: "Не",
+            lbl_payment: "Намуди пардохт", prepay_badge: "⚠️ ПЕШПАРДОХТИ 30%", transfer_card: "Гузаронидан ба Карта:", copy_btn: "Нусха", telegram_check_btn: "Ирсоли чек ба Телеграм (Оператор)", confirm_cash_btn: "Тасдиқи фармоиш (Нақд)"
+        },
+        ru: {
+            bonus_btn: "БОНУС", cat_all: "Все меню", cat_lavash: "Лаваш", cat_burger: "Бургер", cat_pizza: "Пицца", cat_shashlik: "Шашлыки", cat_drink: "Напитки",
+            cart_title: "Корзина", checkout_title: "Оформление", checkout_btn: "Далее ➔", wheel_title: "🎰 КОЛЕСО УДАЧИ", wheel_sub: "Получите бонус на сегодня!", spin_btn: "Крутить! (SPIN)",
+            welcome_desc: "Доставим самый вкусный фаст-фуд и горячие блюда к вам домой в кратчайшие сроки!",
+            free_ship_text: "До бесплатной доставки: 100 TJS", search_placeholder: "Поиск вкусных блюд...",
+            cashback_title: "Ваши баллы Кешбэк", use_btn: "Использовать", promo_label: "Промо-код", apply_btn: "ОК", total_sum: "Итого:", proceed_checkout: "Перейти к оформлению",
+            lbl_phone: "Номер телефона", lbl_address: "Адрес доставки", lbl_time: "Время доставки", lbl_distance: "Расстояние (Цена доставки)", lbl_tip: "Чаевые курьеру", tip_none: "Нет",
+            lbl_payment: "Тип оплаты", prepay_badge: "⚠️ ПРЕДОПЛАТА 30%", transfer_card: "Переведите на карту:", copy_btn: "Копия", telegram_check_btn: "Отправить чек в Telegram (Оператор)", confirm_cash_btn: "Подтвердить заказ (Наличные)"
+        },
+        en: {
+            bonus_btn: "BONUS", cat_all: "All Menu", cat_lavash: "Lavash", cat_burger: "Burger", cat_pizza: "Pizza", cat_shashlik: "Shashlik", cat_drink: "Drinks",
+            cart_title: "Cart", checkout_title: "Checkout", checkout_btn: "Proceed ➔", wheel_title: "🎰 LUCKY WHEEL", wheel_sub: "Get your daily bonus!", spin_btn: "Spin! (SPIN)",
+            welcome_desc: "We deliver the most delicious fast food and hot meals straight to your door in no time!",
+            free_ship_text: "Free delivery until: 100 TJS", search_placeholder: "Search delicious food...",
+            cashback_title: "Your Cashback Points", use_btn: "Use", promo_label: "Promo code", apply_btn: "Apply", total_sum: "Total:", proceed_checkout: "Proceed to Checkout",
+            lbl_phone: "Phone number", lbl_address: "Delivery address", lbl_time: "Delivery time", lbl_distance: "Distance (Delivery fee)", lbl_tip: "Courier tip", tip_none: "None",
+            lbl_payment: "Payment method", prepay_badge: "⚠️ PREPAYMENT 30%", transfer_card: "Transfer to Card:", copy_btn: "Copy", telegram_check_btn: "Send receipt to Telegram (Operator)", confirm_cash_btn: "Confirm Order (Cash)"
+        }
+    };
+
+    function changeLanguage(lang) {
+        const texts = i18n[lang] || i18n.uz;
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+            const key = el.getAttribute('data-i18n');
+            if(texts[key]) el.innerText = texts[key];
+        });
+        document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+            const key = el.getAttribute('data-i18n-placeholder');
+            if(texts[key]) el.placeholder = texts[key];
+        });
+    }
+
+    function initApp() {
+        checkSystemTime();
+        render();
+        updateUI();
+        document.getElementById('userCashbackBal').innerText = userCashbackPoints;
+        setInterval(checkSystemTime, 1000);
+    }
+
+    function playSnd(id) {
+        const audio = document.getElementById(id);
+        if (audio) { audio.currentTime = 0; audio.play().catch(()=>{}); }
+    }
+
+    function toggleDarkMode() {
+        document.body.classList.toggle('dark-mode');
+        const icon = document.getElementById('darkIcon');
+        if(document.body.classList.contains('dark-mode')) {
+            icon.className = "fas fa-sun text-lg text-amber-400";
+        } else {
+            icon.className = "fas fa-moon text-lg";
+        }
+    }
+
+    function spinWheel() {
+        if(localStorage.getItem('wheelSpun2026')) { alert("Siz bugun omadizni sinagansiz!"); return; }
+        const wheel = document.getElementById('wheelCircle');
+        const degrees = 1800 + Math.floor(Math.random() * 360);
+        wheel.style.transform = `rotate(${degrees}deg)`;
+        document.getElementById('spinBtn').disabled = true;
+
+        setTimeout(() => {
+            playSnd('snd-fanfare');
+            discountInfo = { type: 'fixed', value: 10, code: 'WHEEL10' };
+            const resultText = document.getElementById('wheelResult');
+            resultText.innerText = "🎉 Tabrik! Siz 5 TJS yutib oldingiz!";
+            resultText.classList.remove('hidden');
+            localStorage.setItem('wheelSpun2026', 'true');
+            updateUI();
+        }, 4000);
+    }
+
+    function applyCashbackPoints() {
+        if(userCashbackPoints <= 0) { alert("Ballaringiz yetarli emas!"); return; }
+        discountInfo = { type: 'fixed', value: userCashbackPoints, code: 'CASHBACK' };
+        const msg = document.getElementById('promoMessage');
+        msg.innerText = `${userCashbackPoints} TJS cashback ballari qo'shildi! ✅`;
+        msg.className = "text-[10px] font-bold text-emerald-600 block";
+        userCashbackPoints = 0;
+        localStorage.setItem('majidovCashback2026', '0');
+        document.getElementById('userCashbackBal').innerText = "0";
+        updateUI();
+        playSnd('snd-fanfare');
+    }
+
+    function copyToClipboard(text) {
+        navigator.clipboard.writeText(text).then(() => {
+            const toast = document.getElementById("toast");
+            toast.className = "show";
+            setTimeout(() => { toast.className = toast.className.replace("show", ""); }, 3000);
+        });
+    }
+
+    function openImageModal(imgSrc, title, desc) {
+        document.getElementById('modalBigImage').src = imgSrc;
+        document.getElementById('modalImageTitle').innerText = title;
+        document.getElementById('modalImageDesc').innerText = desc || "Qo'shimcha ma'lumot yo'q.";
+        document.getElementById('imageModal').classList.remove('hidden');
+    }
+    function closeImageModal() { document.getElementById('imageModal').classList.add('hidden'); }
+
+    function getUserLocation() {
+        const btnText = document.getElementById('locationBtnText');
+        const addressInput = document.getElementById('custAddress');
+        if (!navigator.geolocation) { alert("GPS ishlamaydi!"); return; }
+        btnText.innerText = "GPS aniqlanmoqda...";
+
+        navigator.geolocation.getCurrentPosition(
+            (position) => {
+                userMapLink = `http://maps.google.com/?q=${position.coords.latitude},${position.coords.longitude}`;
+                btnText.innerText = "Manzil topildi! ✅";
+                if(!addressInput.value) addressInput.value = "📍 GPS orqali tasdiqlandi";
+            },
+            () => { btnText.innerText = "GPS xatosi ❌"; },
+            { enableHighAccuracy: true, timeout: 10000 }
+        );
+    }
+
+    function applyPromoCode() {
+        const code = document.getElementById('promoInput').value.trim().toUpperCase();
+        const msg = document.getElementById('promoMessage');
+
+        if(code === "MAJIDOV2026") {
+            discountInfo = { type: 'fixed', value: 10, code: code };
+            msg.innerText = "Promo-kod qabul qilindi: 8 TJS! 🎉";
+            msg.className = "text-[10px] font-bold text-emerald-600 block";
+            playSnd('snd-fanfare');
+        } else {
+            discountInfo = { type: 'none', value: 0, code: '' };
+            msg.innerText = "Xato promo-kod! ❌";
+            msg.className = "text-[10px] font-bold text-rose-600 block";
+        }
+        updateUI();
+    }
+
+    function handleAddToCartClick(id) {
+        if (!systemIsOpen) return;
+        playSnd('snd-cash');
+        const item = menuData.find(x => x.id === id);
+        cart[id] = { ...item, qty: 1, basePrice: item.price, price: item.price };
+        document.getElementById(`btn-box-${id}`).classList.add('hidden');
+        document.getElementById(`qty-box-${id}`).classList.remove('hidden');
+        updateUI();
+    }
+
+    function setTip(amount) {
+        driverTip = amount;
+        document.querySelectorAll('.tip-btn').forEach(b => b.classList.replace('bg-red-600', 'bg-gray-100'));
+        document.getElementById(`tip-${amount}`).classList.replace('bg-gray-100', 'bg-red-600');
+        calculateTotalWithDelivery();
+    }
+
+    function checkSystemTime() {
+        if (adminManualOverride) return;
+        const now = new Date();
+        const currentTotalSeconds = (now.getHours() * 3600) + (now.getMinutes() * 60) + now.getSeconds();
+        const isOpen = currentTotalSeconds >= (8 * 3600) && currentTotalSeconds < (20 * 3600);
+        if (systemIsOpen !== isOpen) { systemIsOpen = isOpen; render(); }
+    }
+
+    function searchFood() {
+        const kw = document.getElementById('searchInput').value.toLowerCase();
+        document.querySelectorAll('.product-card').forEach(card => {
+            card.style.display = card.querySelector('h3').innerText.toLowerCase().includes(kw) ? 'flex' : 'none';
+        });
+    }
+
+    function render() {
+        const grid = document.getElementById('productGrid');
+        if (!grid || !menuData) return;
+        const disableAttr = !systemIsOpen ? "disabled style='opacity: 0.5;'" : "";
+
+        grid.innerHTML = menuData.map(p => {
+            let badgeHtml = '';
+            const tagUpper = p.tag ? p.tag.toUpperCase() : '';
+            if (tagUpper === 'LAVASH' || tagUpper === 'BURGER') {
+                badgeHtml = `<div class="absolute top-2 left-2 bg-gradient-to-r from-red-500 to-orange-500 text-white text-[9px] font-black px-2.5 py-1 rounded-full z-10 shadow-md badge-anim">🔥 HIT</div>`;
+            }
+
+            return `
+        <div class="product-card bg-white p-3.5 flex flex-col group" data-tag="${p.tag}" id="card-${p.id}" onclick="toggleDesc(${p.id})">
+        ${badgeHtml}
+        <div class="h-36 rounded-2xl overflow-hidden mb-3 img-placeholder" onclick="event.stopPropagation(); openImageModal('${p.img}', '${p.name}', '${p.desc}')">
+        <img src="/images/${p.img}" onerror="this.style.display='none'" class="w-full h-full object-cover">
+        </div>
+        <h3 class="font-bold text-xs uppercase mb-1 h-8 overflow-hidden">${p.name}</h3>
+        <span class="text-base font-black text-red-600">${p.price} TJS</span>
+        <p class="desc-text">${p.desc || 'Tavsif yoq.'}</p>
+        <div class="mt-auto pt-3" onclick="event.stopPropagation()">
+        <div id="btn-box-${p.id}"><button onclick="handleAddToCartClick(${p.id})" ${disableAttr} class="w-full bg-gray-50 text-slate-800 py-2.5 rounded-xl font-black text-[10px] uppercase">Qo'shish +</button></div>
+        <div id="qty-box-${p.id}" class="hidden flex items-center justify-between bg-red-600 rounded-xl p-1">
+        <button onclick="changeQty(${p.id}, -1)" class="w-8 h-8 text-white font-bold">-</button>
+        <span id="qty-num-${p.id}" class="font-black text-white text-sm">1</span>
+        <button onclick="changeQty(${p.id}, 1)" class="w-8 h-8 text-white font-bold">+</button>
+        </div>
+        </div>
+        </div>
+        `;
+        }).join('');
+    }
+
+    function toggleDesc(id) { document.getElementById(`card-${id}`).classList.toggle('show-desc'); }
+
+    function removeItem(id) {
+        delete cart[id];
+        document.getElementById(`btn-box-${id}`).classList.remove('hidden');
+        document.getElementById(`qty-box-${id}`).classList.add('hidden');
+        updateUI();
+    }
+
+    function changeQty(id, delta) {
+        if (!cart[id]) return;
+        cart[id].qty += delta;
+        if (cart[id].qty <= 0) removeItem(id);
+        else {
+            document.getElementById(`qty-num-${id}`).innerText = cart[id].qty;
+            updateUI();
+        }
+    }
+
+    function updateUI() {
+        let productsTotal = 0, count = 0;
+        for (let id in cart) {
+            productsTotal += cart[id].price * cart[id].qty;
+            count += cart[id].qty;
+        }
+
+        let discountValue = discountInfo.value || 0;
+        let currentTotal = Math.max(0, productsTotal - discountValue);
+        let percent = Math.min(100, (currentTotal / FREE_SHIPPING_LIMIT) * 100);
+        document.getElementById('progress-bar-fill').style.width = percent + "%";
+        document.getElementById('progress-val').innerText = Math.round(percent) + "%";
+
+        document.getElementById('totalSum').innerText = currentTotal.toLocaleString();
+        document.getElementById('totalCount').innerText = count + " TAOM";
+        document.getElementById('badge-count').innerText = count;
+        document.getElementById('modalTotalSum').innerText = currentTotal.toLocaleString() + " TJS";
+
+        const bar = document.getElementById('cartBar');
+        if (count > 0) bar.classList.remove('translate-y-[200%]');
+        else bar.classList.add('translate-y-[200%]');
+    }
+
+    function openCartDetails() {
+        const list = document.getElementById('cartItemsList');
+        let html = "";
+        for (let id in cart) {
+            html += `
+        <div class="bg-gray-50 p-3 rounded-2xl flex flex-col gap-2">
+        <div class="flex justify-between items-center">
+        <div>
+        <p class="font-bold text-xs uppercase">${cart[id].name}</p>
+        <p class="text-red-600 font-black text-xs">${(cart[id].price * cart[id].qty)} TJS</p>
+        </div>
+        <div class="flex items-center gap-2">
+        <button onclick="changeQty(${id}, -1)" class="bg-white border text-xs font-bold w-6 h-6 rounded-lg">-</button>
+        <span class="font-black text-xs">${cart[id].qty}</span>
+        <button onclick="changeQty(${id}, 1)" class="bg-white border text-xs font-bold w-6 h-6 rounded-lg">+</button>
+        </div>
+        </div>
+        </div>`;
+        }
+        list.innerHTML = html || "<p class='text-center text-gray-400 py-4 text-xs font-bold'>Savat bo'sh</p>";
+        document.getElementById('cartDetailsModal').classList.remove('hidden');
+    }
+
+    function openCheckout() {
+        if (Object.keys(cart).length === 0) return;
+        document.getElementById('checkoutModal').classList.remove('hidden');
+        calculateTotalWithDelivery();
+    }
+
+    function calculateTotalWithDelivery() {
+        let productsTotal = 0;
+        for (let id in cart) { productsTotal += cart[id].price * cart[id].qty; }
+        let discountValue = discountInfo.value || 0;
+        let distance = parseInt(document.getElementById('distanceSelect').value || 5);
+        let deliveryCost = (productsTotal - discountValue) >= FREE_SHIPPING_LIMIT ? 0 : (distance * 5);
+        let finalTotal = Math.max(0, productsTotal - discountValue) + deliveryCost + driverTip;
+
+        document.getElementById('finalCheckoutSum').innerText = finalTotal.toLocaleString();
+        const paymentType = document.getElementById('paymentType').value;
+        if (paymentType === 'Karta') {
+            document.getElementById('cardInfoBlock').classList.remove('hidden');
+            document.getElementById('cashActionBlock').classList.add('hidden');
+        } else {
+            document.getElementById('cardInfoBlock').classList.add('hidden');
+            document.getElementById('cashActionBlock').classList.remove('hidden');
+        }
+        return { finalTotal, paymentType };
+    }
+
+    function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
+
+    function filter(tag) {
+        document.querySelectorAll('.category-btn').forEach(b => b.classList.remove('active-category'));
+        if(event && event.currentTarget) event.currentTarget.classList.add('active-category');
+        document.querySelectorAll('.product-card').forEach(card => {
+            card.style.display = (tag === 'ALL' || card.dataset.tag.toUpperCase() === tag.toUpperCase()) ? 'flex' : 'none';
+        });
+    }
+
+    function buildOrderText(res, phone, address, orderId) {
+        let text = `🚀 <b>YANGI BUYURTMA #${orderId}</b>\n\n`;
+        text += `📱 <b>Tel:</b> ${phone}\n`;
+        text += `🏠 <b>Manzil:</b> ${address}\n`;
+        text += `💳 <b>To'lov:</b> ${res.paymentType}\n\n`;
+        for(let id in cart) {
+            text += `🔹 ${cart[id].name} (${cart[id].qty} ta) - ${cart[id].price * cart[id].qty} TJS\n`;
+        }
+        text += `\n💰 <b>JAMI:</b> ${res.finalTotal} TJS\n`;
+        return text;
+    }
+
+    function saveOrderToHistory(phone, address, res) {
+        const orderId = Date.now().toString().slice(-5);
+        const newOrder = {
+            id: orderId,
+            date: new Date().toLocaleTimeString(),
+            fullDate: new Date().toLocaleDateString(),
+            phone: phone,
+            address: address,
+            total: res.finalTotal,
+            status: 'Yangi',
+            courier: 'Tayinlanmagan',
+            items: {...cart}
+        };
+        ordersHistory.unshift(newOrder);
+        localStorage.setItem('majidovOrders2026', JSON.stringify(ordersHistory));
+        localStorage.setItem('majidovActiveOrderId2026', orderId);
+        activeClientOrderId = orderId;
+        document.getElementById('adminNewBadge').classList.remove('hidden');
+
+        let earnedCashback = Math.round(res.finalTotal * 0.1);
+        let currentCb = parseInt(localStorage.getItem('majidovCashback2026') || '50') + earnedCashback;
+        localStorage.setItem('majidovCashback2026', currentCb);
+        return orderId;
+    }
+
+    function sendViaTelegramShare() {
+        const phone = document.getElementById('custPhone').value || "Noma'lum";
+        const address = document.getElementById('custAddress').value;
+        if(!address) { alert("Manzilni kiriting!"); return; }
+        const res = calculateTotalWithDelivery();
+        const orderId = saveOrderToHistory(phone, address, res);
+        window.open(`https://t.me/share/url?url=${encodeURIComponent(buildOrderText(res, phone, address, orderId))}`, '_blank');
+        cart = {}; location.reload();
+    }
+
+    function sendToTelegramBot() {
+        const phone = document.getElementById('custPhone').value || "Noma'lum";
+        const address = document.getElementById('custAddress').value;
+        if(!address) { alert("Manzilni kiriting!"); return; }
+        const res = calculateTotalWithDelivery();
+        const orderId = saveOrderToHistory(phone, address, res);
+
+        const token = "8327139855:AAEOcwwAnUnGNSyp0OE4CWR5wIW155kPwNU";
+        const chatId = "5869116499";
+        const inlineKeyboard = {
+            inline_keyboard: [
+                [{ text: "✅ Qabul qilish", callback_data: `accept_${orderId}` }, { text: "❌ Bekor qilish", callback_data: `cancel_${orderId}` }]
+            ]
+        };
+
+        fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                chat_id: chatId,
+                text: buildOrderText(res, phone, address, orderId),
+                parse_mode: 'HTML',
+                reply_markup: inlineKeyboard
+            })
+        }).then(() => {
+            alert("Buyurtma muvaffaqiyatli yuborildi! ✅");
+            cart = {}; location.reload();
+        }).catch(() => {
+            alert("Xatolik yuz berdi, qaytadan urinib ko'ring.");
+        });
+    }
+
+
+    function openClientOrderStatusModal() {
+        if(!activeClientOrderId) {
+            alert("Sizda faol buyurtmalar mavjud emas!");
+            return;
+        }
+        let ord = ordersHistory.find(o => o.id === activeClientOrderId);
+        document.getElementById('clientModalOrderId').innerText = activeClientOrderId;
+        const statusEl = document.getElementById('clientModalStatusText');
+        if(ord) {
+            statusEl.innerText = ord.status;
+            if(ord.status === 'Yetkazib berildi') {
+                statusEl.className = "text-emerald-600 font-black";
+            }
+        } else {
+            statusEl.innerText = "Topilmadi";
+        }
+        document.getElementById('clientStatusModal').classList.remove('hidden');
+    }
+
+    function clientConfirmReceived() {
+        if(!activeClientOrderId) return;
+        let ord = ordersHistory.find(o => o.id === activeClientOrderId);
+        if(ord) {
+            ord.status = 'Yetkazib berildi';
+            localStorage.setItem('majidovOrders2026', JSON.stringify(ordersHistory));
+        }
+        playSnd('snd-fanfare');
+        alert("Rahmat! Buyurtma yakunlandi va qabul qilindi deb belgilandi. ✅");
+        document.getElementById('clientStatusModal').classList.add('hidden');
+        localStorage.removeItem('majidovActiveOrderId2026');
+        activeClientOrderId = null;
+    }
+
+    function openAdminAuth() {
+        const pass = prompt("Admin parolini kiriting:");
+        if (pass === "2005") {
+            document.getElementById('adminNewBadge').classList.add('hidden');
+            renderAdminDashboard();
+            renderAdminOrdersList();
+            renderAdminProductList();
+            document.getElementById('adminPanelModal').classList.remove('hidden');
+            initSalesChart();
+        } else if (pass !== null) {
+            alert("Parol noto'g'ri!");
+        }
+    }
+
+    function switchAdminTab(tab) {
+        ['dash', 'orders', 'items', 'add', 'status'].forEach(t => {
+            const content = document.getElementById(`adminTabContent-${t}`);
+            const btn = document.getElementById(`tab-${t}`);
+            if(content) content.classList.add('hidden');
+            if(btn) btn.className = "py-2 px-3 text-gray-400 hover:text-slate-800 whitespace-nowrap";
+        });
+        document.getElementById(`adminTabContent-${tab}`).classList.remove('hidden');
+        document.getElementById(`tab-${tab}`).className = "py-2 px-3 border-b-2 border-red-600 text-red-600 font-black whitespace-nowrap";
+    }
+
+    function renderAdminDashboard() {
+        document.getElementById('statTotalOrders').innerText = ordersHistory.length;
+        let totalRev = ordersHistory.reduce((sum, o) => sum + (o.total || 0), 0);
+        document.getElementById('statTotalRevenue').innerText = totalRev.toLocaleString() + " TJS";
+        let activeCount = ordersHistory.filter(o => o.status !== 'Yetkazib berildi').length;
+        document.getElementById('statActiveOrders').innerText = activeCount;
+    }
+
+    function initSalesChart() {
+        const ctx = document.getElementById('salesChart').getContext('2d');
+        if(salesChartInstance) salesChartInstance.destroy();
+
+        salesChartInstance = new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: ['Dush', 'Sesh', 'Chor', 'Pay', 'Juma', 'Shan', 'Yak'],
+                datasets: [{
+                    label: 'Kunlik tushum (TJS)',
+                    data: [120, 190, 300, 500, 200, 450, 600],
+                    backgroundColor: '#e11d48',
+                    borderRadius: 8
+                }]
+            },
+            options: { responsive: true, maintainAspectRatio: false }
+        });
+    }
+
+    function updateOrderStatus(orderId, newStatus) {
+        let ord = ordersHistory.find(o => o.id === orderId);
+        if(ord) { ord.status = newStatus; localStorage.setItem('majidovOrders2026', JSON.stringify(ordersHistory)); renderAdminOrdersList(); }
+    }
+
+    function renderAdminOrdersList() {
+        const container = document.getElementById('adminOrdersList');
+        container.innerHTML = ordersHistory.map(o => `
+    <div class="bg-gray-50 dark:bg-slate-800 p-3 rounded-2xl border text-xs space-y-2">
+    <div class="flex justify-between items-center font-bold">
+    <span class="text-red-600">📞 ${o.phone} (#${o.id})</span>
+    <span class="text-[10px] text-gray-400">${o.date}</span>
+    </div>
+    <p><b>Manzil:</b> ${o.address}</p>
+    <div class="flex justify-between items-center pt-1 border-t">
+    <span class="font-black text-sm">${o.total} TJS</span>
+    <select onchange="updateOrderStatus('${o.id}', this.value)" class="bg-white dark:bg-slate-700 border rounded-lg px-2 py-1 text-[10px] font-bold">
+    <option value="Yangi" ${o.status==='Yangi'?'selected':''}>Yangi</option>
+    <option value="Yo'lda" ${o.status==="Yo'lda"?'selected':''}>Yo'lda</option>
+    <option value="Yetkazib berildi" ${o.status==='Yetkazib berildi'?'selected':''}>Yetkazib berildi</option>
+    </select>
+    </div>
+    </div>
+    `).join('') || "<p class='text-xs text-gray-400 text-center'>Buyurtmalar yo'q</p>";
+    }
+
+    function renderAdminProductList() {
+        const listContainer = document.getElementById('adminProductList');
+        if (!listContainer) return;
+        listContainer.innerHTML = menuData.map(p => `
+    <div class="flex items-center justify-between bg-gray-50 dark:bg-slate-800 p-2.5 rounded-xl border">
+    <div>
+    <p class="text-xs font-bold uppercase">${p.name}</p>
+    <p class="text-[10px] text-gray-400">${p.price} TJS | ${p.tag}</p>
+    </div>
+    <div class="flex gap-1">
+        <button onclick="adminEditProduct(${p.id})" class="bg-amber-500 text-slate-950 px-2.5 py-1 rounded-lg text-[10px] font-bold">Tahrirlash</button>
+        <button onclick="adminDeleteProduct(${p.id})" class="bg-red-500 text-white px-2.5 py-1 rounded-lg text-[10px] font-bold">O'chirish</button>
+    </div>
+    </div>
+    `).join('');
+    }
+
+ 
+    function adminEditProduct(id) {
+        const p = menuData.find(x => x.id === id);
+        if(!p) return;
+        document.getElementById('editProductId').value = p.id;
+        document.getElementById('adminItemName').value = p.name;
+        document.getElementById('adminItemPrice').value = p.price;
+        document.getElementById('adminItemTag').value = p.tag || 'LAVASH';
+        document.getElementById('adminItemImg').value = p.img || '';
+        document.getElementById('adminItemDesc').value = p.desc || '';
+        document.getElementById('formTitleText').innerText = "Taomni tahrirlash (ID: " + p.id + ")";
+        document.getElementById('adminSaveBtn').innerText = "Yangilash 🔄";
+        switchAdminTab('add');
+    }
+
+    function resetAdminForm() {
+        document.getElementById('editProductId').value = "";
+        document.getElementById('adminItemName').value = "";
+        document.getElementById('adminItemPrice').value = "";
+        document.getElementById('adminItemDesc').value = "";
+        document.getElementById('adminItemImg').value = "";
+        document.getElementById('formTitleText').innerText = "Yangi taom qo'shish";
+        document.getElementById('adminSaveBtn').innerText = "Saqlash +";
+    }
+
+    function adminSaveProduct() {
+        const editId = document.getElementById('editProductId').value;
+        const name = document.getElementById('adminItemName').value.trim();
+        const price = parseFloat(document.getElementById('adminItemPrice').value);
+        const tag = document.getElementById('adminItemTag').value;
+        const img = document.getElementById('adminItemImg').value.trim() || 'default.jpg';
+        const desc = document.getElementById('adminItemDesc').value.trim();
+
+        if (!name || isNaN(price)) { alert("Ma'lumotlarni to'liq kiriting!"); return; }
+
+        if(editId) {
+            
+            let p = menuData.find(x => x.id == editId);
+            if(p) {
+                p.name = name; p.price = price; p.tag = tag; p.img = img; p.desc = desc;
+            }
+            alert("Taom muvaffaqiyatli yangilandi! 🔄");
+        } else {
+            
+            const newId = menuData.length > 0 ? Math.max(...menuData.map(m => m.id || 0)) + 1 : 1;
+            menuData.push({ id: newId, name, price, tag, img, desc });
+            alert("Yangi taom qo'shildi! 🎉");
+        }
+        resetAdminForm();
+        render();
+        renderAdminProductList();
+        switchAdminTab('items');
+    }
+
+    function adminDeleteProduct(id) {
+        if (confirm("O'chirmoqchimisiz?")) {
+            menuData = menuData.filter(m => m.id !== id);
+            render(); updateUI(); renderAdminProductList();
+        }
+    }
+
+    function adminToggleSystemStatus(status) {
+        adminManualOverride = true;
+        systemIsOpen = status;
+        render();
+        alert(status ? "Restoran ochildi! ✅" : "Restoran yopildi! ❌");
+    }
+
+    function clearOrdersHistory() {
+        if (confirm("Tarixni tozalaysizmi?")) {
+            ordersHistory = [];
+            localStorage.removeItem('majidovOrders2026');
+            renderAdminOrdersList(); renderAdminDashboard();
+        }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+</script>
+
+</body>
+</html>

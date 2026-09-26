@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("M05 Express")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+44c5af4b4ce57ed2210c6cad222ce1e89b7b71b9")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+2ec8423510197d3f7101a3c04003af9f203b3e8c")]
 [assembly: System.Reflection.AssemblyProductAttribute("M05 Express")]
 [assembly: System.Reflection.AssemblyTitleAttribute("M05 Express")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

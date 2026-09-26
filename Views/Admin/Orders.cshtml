@@ -1,0 +1,69 @@
+﻿@model IEnumerable<M05_Express.Models.Order>
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Orders</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 p-10">
+
+<h1 class="text-4xl font-black mb-10">
+    Buyurtmalar
+</h1>
+
+<div class="bg-white rounded-3xl shadow overflow-hidden">
+
+    <table class="w-full">
+
+        <thead class="bg-black text-white">
+        <tr>
+            <th class="p-4 text-left">ID</th>
+            <th class="p-4 text-left">Telefon</th>
+            <th class="p-4 text-left">Address</th>
+            <th class="p-4 text-left">Payment</th>
+            <th class="p-4 text-left">Total</th>
+            <th class="p-4 text-left">Date</th>
+        </tr>
+        </thead>
+
+        <tbody>
+
+        @foreach(var item in Model)
+        {
+            <tr class="border-b">
+
+                <td class="p-4">@item.Id</td>
+
+                <td class="p-4">
+                    @item.Phone
+                </td>
+
+                <td class="p-4">
+                    @item.Address
+                </td>
+
+                <td class="p-4">
+                    @item.PaymentType
+                </td>
+
+                <td class="p-4 font-bold text-red-600">
+                    @item.TotalPrice som
+                </td>
+
+                <td class="p-4">
+                    @item.CreatedAt
+                </td>
+
+            </tr>
+        }
+
+        </tbody>
+
+    </table>
+
+</div>
+
+</body>
+</html>
